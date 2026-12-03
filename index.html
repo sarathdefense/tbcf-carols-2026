@@ -58,17 +58,22 @@
 
   /* VERSE */
   .verse {
-    position: relative; text-align: center; padding: 14px 16px 15px; border-radius: 12px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.16), rgba(212,175,55,0) 65%), linear-gradient(160deg, rgba(110,20,36,0.55), rgba(11,20,48,0.9));
-    border: 1px solid rgba(212,175,55,0.45); box-shadow: inset 0 0 0 4px rgba(11,20,48,0.6), inset 0 0 0 5px rgba(212,175,55,0.18);
+    position: relative; text-align: center; padding: 18px 26px 18px; border-radius: 6px;
+    background: radial-gradient(ellipse at 50% 40%, #fbf3dc 0%, #f1e3bd 70%, #e3cf9c 100%);
+    border: 2px solid #8a6a12; box-shadow: inset 0 0 0 5px #f6ead0, inset 0 0 0 6.5px #b8901f, inset 0 0 0 9px #f6ead0, inset 0 0 0 10px rgba(155,28,44,0.6), inset 0 0 30px rgba(120,80,20,0.25), 0 8px 26px rgba(0,0,0,0.45);
   }
-  .verse-ref { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-  .verse-ref span { height: 1px; width: 34px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .vc { position: absolute; width: 30px; height: 30px; }
+  .vc.tl { top: 3px; left: 3px; }
+  .vc.tr { top: 3px; right: 3px; transform: scaleX(-1); }
+  .vc.bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+  .vc.br { bottom: 3px; right: 3px; transform: scale(-1,-1); }
+  .verse-ref { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #9b1c2c; margin-bottom: 8px; }
+  .verse-ref span { height: 1px; width: 34px; background: linear-gradient(90deg, transparent, #9b1c2c); }
   .verse-ref span:last-child { transform: scaleX(-1); }
-  .verse-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(14px, 3.9vw, 18px); line-height: 1.4; color: rgba(255,255,255,0.92); }
-  .verse-text em { font-style: normal; font-weight: 700; color: var(--gold2); }
+  .verse-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(14px, 3.9vw, 18px); line-height: 1.4; color: #3b2a12; }
+  .verse-text em { font-style: normal; font-weight: 700; color: #9b1c2c; }
   .v-one { white-space: nowrap; font-size: min(1em, 3.6vw); }
-  .verse-names { margin-top: 8px; font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(11px, 3.1vw, 14px); letter-spacing: 0.5px; line-height: 1.6; color: var(--gold2); text-shadow: 0 0 10px rgba(243,220,140,0.35); }
+  .verse-names { margin-top: 8px; font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(11px, 3.1vw, 14px); letter-spacing: 0.5px; line-height: 1.6; color: #9b1c2c; }
 
   /* CAROL BOOK */
   .book { border-radius: 14px; overflow: hidden; background: rgba(11,20,48,0.92); border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(212,175,55,0.25), 0 8px 28px rgba(0,0,0,0.4); }
@@ -133,6 +138,7 @@
 
 <div class="wrap">
   <div class="verse">
+    <svg class="vc tl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38 V10 Q2 2 10 2 H38" fill="none" stroke="#8a6a12" stroke-width="1.6"/><path d="M7 38 V14 Q7 7 14 7 H38" fill="none" stroke="#b8901f" stroke-width="0.9"/><path d="M12 12 q6 -2 8 4 q-6 2 -8 -4z M12 12 q-2 6 4 8 q2 -6 -4 -8z" fill="#9b1c2c"/><circle cx="12" cy="12" r="1.8" fill="#b8901f"/></svg><svg class="vc tr" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38 V10 Q2 2 10 2 H38" fill="none" stroke="#8a6a12" stroke-width="1.6"/><path d="M7 38 V14 Q7 7 14 7 H38" fill="none" stroke="#b8901f" stroke-width="0.9"/><path d="M12 12 q6 -2 8 4 q-6 2 -8 -4z M12 12 q-2 6 4 8 q2 -6 -4 -8z" fill="#9b1c2c"/><circle cx="12" cy="12" r="1.8" fill="#b8901f"/></svg><svg class="vc bl" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38 V10 Q2 2 10 2 H38" fill="none" stroke="#8a6a12" stroke-width="1.6"/><path d="M7 38 V14 Q7 7 14 7 H38" fill="none" stroke="#b8901f" stroke-width="0.9"/><path d="M12 12 q6 -2 8 4 q-6 2 -8 -4z M12 12 q-2 6 4 8 q2 -6 -4 -8z" fill="#9b1c2c"/><circle cx="12" cy="12" r="1.8" fill="#b8901f"/></svg><svg class="vc br" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38 V10 Q2 2 10 2 H38" fill="none" stroke="#8a6a12" stroke-width="1.6"/><path d="M7 38 V14 Q7 7 14 7 H38" fill="none" stroke="#b8901f" stroke-width="0.9"/><path d="M12 12 q6 -2 8 4 q-6 2 -8 -4z M12 12 q-2 6 4 8 q2 -6 -4 -8z" fill="#9b1c2c"/><circle cx="12" cy="12" r="1.8" fill="#b8901f"/></svg>
     <p class="verse-ref"><span></span>Isaiah 9:6<span></span></p>
     <p class="verse-text"><span class="v-one">For unto us a <em>Child</em> is born, unto us a <em>Son</em> is given;</span><br>and the government will be upon His shoulder.<br>And His name will be called</p>
     <p class="verse-names">Wonderful · Counselor · Mighty God<br>Everlasting Father · Prince of Peace</p>

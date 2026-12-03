@@ -112,10 +112,11 @@
   .c-go { color: var(--gold); font-size: 18px; }
 
   /* LOCATION */
-  .place { text-align: center; padding: 14px 16px; border-radius: 12px; background: rgba(11,20,48,0.92); border: 1.5px solid rgba(212,175,55,0.45); box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
-  .place-k { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-  .place-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: var(--gold2); margin-bottom: 4px; }
-  .place-addr { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+  .place { text-align: center; padding: 9px 12px; border-radius: 12px; background: rgba(11,20,48,0.92); border: 1.5px solid rgba(212,175,55,0.45); box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+  .place-k { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+  .place-name { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; color: var(--gold2); margin-bottom: 2px; }
+  .place-addr { font-size: min(12px, 3.2vw); line-height: 1.55; color: rgba(255,255,255,0.8); }
+  .place-addr b { color: var(--gold2); font-weight: 700; white-space: nowrap; }
   .place-ph { margin-top: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: var(--gold2); }
 
   .footer { text-align: center; padding: 14px 12px 0; position: relative; z-index: 2; }
@@ -217,8 +218,7 @@
   <section class="place" aria-label="Location">
     <p class="place-k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Location</p>
     <p class="place-name">Tampa Bay Christian Fellowship</p>
-    <p class="place-addr">Wilson Center<br>First Free Will Baptist Church<br>11605 E US-92<br>Seffner, FL 33584</p>
-    <p class="place-ph">732-762-6486</p>
+    <p class="place-addr">Wilson Center · First Free Will Baptist Church<br>11605 E US-92, Seffner, FL 33584 · <b>732-762-6486</b></p>
   </section>
 </div>
 

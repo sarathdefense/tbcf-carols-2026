@@ -9,6 +9,12 @@
 <meta property="og:title" content="Christmas Carols 2026 · TBCF">
 <meta property="og:description" content="Tampa Bay Christian Fellowship · English &amp; Telugu carol lyrics">
 <meta property="og:url" content="https://tbcf-carols-2026.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tbcf-carols-2026.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tbcf-carols-2026.vercel.app/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Open+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,7 +23,7 @@
   body {
     font-family: 'Open Sans', sans-serif; color: #fff; min-height: 100vh;
     background: radial-gradient(ellipse at 50% -10%, #1d3170 0%, #0b1430 45%, #070d22 100%) fixed;
-    padding: 16px 0 60px; overflow-x: hidden;
+    padding: 16px 0 110px; overflow-x: hidden;
   }
   .wrap { width: 100%; max-width: 680px; padding: 0 16px; margin: 0 auto 14px; position: relative; z-index: 2; }
 
@@ -27,9 +33,25 @@
   @keyframes fall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
   @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
 
+
+  /* STRING LIGHTS */
+  .lights { position: absolute; top: 0; left: 0; right: 0; height: 22px; pointer-events: none; }
+  .wire { position: absolute; top: 0; left: 0; width: 100%; height: 14px; overflow: visible; }
+  .bulb { position: absolute; width: 7px; height: 10px; margin-left: -3.5px; border-radius: 50% 50% 45% 45%; background: var(--c); box-shadow: 0 0 6px var(--c), 0 0 12px var(--c); animation: bulb 1.8s ease-in-out infinite; }
+  .bulb::before { content: ''; position: absolute; top: -3px; left: 1.5px; width: 4px; height: 3px; background: #6b5a2a; border-radius: 1px; }
+  @keyframes bulb { 0%,100% { opacity: 1; } 50% { opacity: 0.35; box-shadow: none; } }
+
+  /* STARS + SKYLINE */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .st { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: tw 3s ease-in-out infinite; }
+  @keyframes tw { 0%,100% { opacity: 0.9; } 50% { opacity: 0.15; } }
+  .skyline { position: fixed; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none; z-index: 1; }
+  .skyline svg { width: 100%; height: 100%; display: block; }
+  @media (prefers-reduced-motion: reduce) { .bulb, .st { animation: none; } }
+
   /* HERO */
   .hero {
-    position: relative; text-align: center; padding: 10px 14px 10px; border-radius: 16px; overflow: hidden;
+    position: relative; text-align: center; padding: 24px 14px 10px; border-radius: 16px; overflow: hidden;
     background: radial-gradient(ellipse at 50% 0%, rgba(243,220,140,0.25) 0%, rgba(243,220,140,0) 55%), linear-gradient(160deg, #13224d 0%, #0b1430 60%, #1a0f24 100%);
     border: 1.5px solid rgba(212,175,55,0.65); box-shadow: 0 0 24px rgba(212,175,55,0.25), 0 10px 30px rgba(0,0,0,0.45);
   }
@@ -121,10 +143,25 @@
 </style>
 </head>
 <body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="skyline" aria-hidden="true"><svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1838"/><stop offset="100%" stop-color="#050915"/></linearGradient></defs>
+<path fill="#0a1430" opacity=".85" d="M0 62 Q60 40 120 58 T250 50 T400 56 V90 H0Z"/>
+<g fill="url(#hl)"><path d="M0 74 Q80 60 160 72 T320 66 T400 70 V90 H0Z"/>
+<rect x="52" y="58" width="20" height="18"/><path d="M50 58 L62 50 L74 58Z"/>
+<rect x="80" y="52" width="16" height="24"/><path d="M80 52 a8 8 0 0 1 16 0Z"/>
+<rect x="100" y="62" width="26" height="14"/><rect x="108" y="46" width="6" height="16"/><path d="M107 46 a4 4 0 0 1 8 0Z"/>
+<rect x="132" y="56" width="18" height="20"/><path d="M130 56 L141 49 L152 56Z"/>
+<rect x="262" y="58" width="22" height="16"/><path d="M262 58 a11 11 0 0 1 22 0Z"/>
+<rect x="290" y="54" width="14" height="20"/><rect x="308" y="60" width="24" height="14"/><path d="M306 60 L320 52 L334 60Z"/>
+<rect x="338" y="50" width="8" height="24"/><path d="M337 50 a5 5 0 0 1 10 0Z"/></g>
+<g fill="#f3dc8c" opacity=".55"><rect x="58" y="64" width="3" height="4"/><rect x="86" y="60" width="3" height="4"/><rect x="138" y="62" width="3" height="4"/><rect x="270" y="64" width="3" height="4"/><rect x="314" y="64" width="3" height="4"/><rect x="295" y="60" width="3" height="4"/></g>
+<path fill="#050915" d="M188 76 L200 66 L212 76 V82 H188Z"/><circle cx="200" cy="76" r="2.2" fill="#ffe9a8" opacity=".9"/>
+</svg></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 
 <div class="wrap">
   <header class="hero">
+    <div class="lights" aria-hidden="true"><svg class="wire" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 2 Q50 16 100 2" fill="none" stroke="#3a3420" stroke-width="0.6" vector-effect="non-scaling-stroke"/></svg><span class="bulb" style="left:3.3%;top:3.7px;--c:#ff4d4d;animation-delay:0.00s"></span><span class="bulb" style="left:10.0%;top:5.2px;--c:#ffd966;animation-delay:0.35s"></span><span class="bulb" style="left:16.7%;top:6.5px;--c:#4dd47a;animation-delay:0.70s"></span><span class="bulb" style="left:23.3%;top:7.7px;--c:#ffb347;animation-delay:1.05s"></span><span class="bulb" style="left:30.0%;top:8.7px;--c:#7ec8ff;animation-delay:1.40s"></span><span class="bulb" style="left:36.7%;top:9.4px;--c:#ff4d4d;animation-delay:0.00s"></span><span class="bulb" style="left:43.3%;top:9.8px;--c:#ffd966;animation-delay:0.35s"></span><span class="bulb" style="left:50.0%;top:10.0px;--c:#4dd47a;animation-delay:0.70s"></span><span class="bulb" style="left:56.7%;top:9.8px;--c:#ffb347;animation-delay:1.05s"></span><span class="bulb" style="left:63.3%;top:9.4px;--c:#7ec8ff;animation-delay:1.40s"></span><span class="bulb" style="left:70.0%;top:8.7px;--c:#ff4d4d;animation-delay:0.00s"></span><span class="bulb" style="left:76.7%;top:7.7px;--c:#ffd966;animation-delay:0.35s"></span><span class="bulb" style="left:83.3%;top:6.5px;--c:#4dd47a;animation-delay:0.70s"></span><span class="bulb" style="left:90.0%;top:5.2px;--c:#ffb347;animation-delay:1.05s"></span><span class="bulb" style="left:96.7%;top:3.7px;--c:#7ec8ff;animation-delay:1.40s"></span></div>
     <p class="hero-kicker">Tampa Bay Christian Fellowship</p>
     <svg class="nativity" viewBox="0 0 120 92" role="img" aria-label="Nativity: Mary, Joseph and baby Jesus in the manger"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3c4"/><stop offset="100%" stop-color="#d4af37"/></linearGradient><radialGradient id="nglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff6d0" stop-opacity=".95"/><stop offset="100%" stop-color="#f3dc8c" stop-opacity="0"/></radialGradient></defs><path d="M6 38 L60 6 L114 38" fill="none" stroke="url(#ng)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 33 V88 M106 33 V88" stroke="url(#ng)" stroke-width="2.6" stroke-linecap="round"/><path d="M4 88 H116" stroke="url(#ng)" stroke-width="2.2" stroke-linecap="round"/><circle class="n-glow" cx="60" cy="70" r="16" fill="url(#nglow)"/><path d="M24 38 q-3 0 -3 4 M24 38 V88" stroke="url(#ng)" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="34" cy="47" r="4.6" fill="url(#ng)"/><path d="M28.5 54 Q34 51 39.5 54 L43 88 H25.5 Z" fill="url(#ng)"/><path d="M28.5 57 Q25 62 25 66" stroke="url(#ng)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M85 54.5 q7 0 7.5 7 l1 7 q-4 -2 -8.5 -2 z" fill="url(#ng)"/><circle cx="85.5" cy="58.5" r="4.2" fill="url(#ng)"/><path d="M80 63 Q86 60 92 64 L96 80 Q98 88 90 88 H74 Q70 88 72 82 L77 74 Z" fill="url(#ng)"/><path d="M48 76 H72 L69 81 H51 Z" fill="url(#ng)"/><path d="M52 81 L48 88 M68 81 L72 88 M53 81 L67 88 M67 81 L53 88" stroke="url(#ng)" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="61" cy="73.5" rx="7" ry="3" fill="#fffbe6"/><circle cx="53.8" cy="72.8" r="2.4" fill="#fffbe6"/></svg>
     <h1 class="hero-title">Christmas Carols</h1>
@@ -267,6 +304,16 @@ function shareSite() {
     f.style.animationDuration = (9 + Math.random() * 10) + 's';
     f.style.animationDelay = (-Math.random() * 18) + 's';
     box.appendChild(f);
+  }
+})();
+(function () {
+  var box = document.getElementById('stars'), n = window.innerWidth < 500 ? 45 : 80;
+  for (var i = 0; i < n; i++) {
+    var st = document.createElement('span'); st.className = 'st';
+    st.style.left = Math.random() * 100 + 'vw'; st.style.top = Math.random() * 75 + 'vh';
+    var z = Math.random() < 0.2 ? 3 : (Math.random() < 0.5 ? 2 : 1); st.style.width = st.style.height = z + 'px';
+    st.style.animationDuration = (2 + Math.random() * 3) + 's'; st.style.animationDelay = (-Math.random() * 4) + 's';
+    box.appendChild(st);
   }
 })();
 route();

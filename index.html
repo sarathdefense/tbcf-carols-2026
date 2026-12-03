@@ -257,9 +257,9 @@ function shareSite() {
   else copy();
 }
 (function () {
-  var box = document.getElementById('snow'), n = window.innerWidth < 500 ? 22 : 40;
+  var box = document.getElementById('snow'), n = window.innerWidth < 500 ? 55 : 90;
   for (var i = 0; i < n; i++) {
-    var f = document.createElement('span'); f.className = 'flake'; f.textContent = i % 3 ? '•' : '❄';
+    var f = document.createElement('span'); f.className = 'flake'; f.textContent = i % 2 ? '•' : '❄';
     f.style.left = Math.random() * 100 + 'vw';
     f.style.fontSize = (6 + Math.random() * 10) + 'px';
     f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);

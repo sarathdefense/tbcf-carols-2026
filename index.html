@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1430">
+<title>Christmas Carols 2026 · Tampa Bay Christian Fellowship</title>
+<meta name="description" content="Christmas Carols 2026 · Tampa Bay Christian Fellowship · English &amp; Telugu carol lyrics">
+<meta property="og:title" content="Christmas Carols 2026 · TBCF">
+<meta property="og:description" content="Tampa Bay Christian Fellowship · English &amp; Telugu carol lyrics">
+<meta property="og:url" content="https://tbcf-carols-2026.vercel.app/">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Open+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --night: #0b1430; --night2: #13224d; --gold: #d4af37; --gold2: #f3dc8c; --red: #9b1c2c; }
+  html { background: #070d22; }
+  body {
+    font-family: 'Open Sans', sans-serif; color: #fff; min-height: 100vh;
+    background: radial-gradient(ellipse at 50% -10%, #1d3170 0%, #0b1430 45%, #070d22 100%) fixed;
+    padding: 16px 0 60px; overflow-x: hidden;
+  }
+  .wrap { width: 100%; max-width: 680px; padding: 0 16px; margin: 0 auto 14px; position: relative; z-index: 2; }
+
+  /* SNOW */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flake { position: absolute; top: -10px; color: #fff; opacity: 0.8; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+  /* HERO */
+  .hero {
+    position: relative; text-align: center; padding: 22px 16px 18px; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, rgba(243,220,140,0.25) 0%, rgba(243,220,140,0) 55%), linear-gradient(160deg, #13224d 0%, #0b1430 60%, #1a0f24 100%);
+    border: 1.5px solid rgba(212,175,55,0.65); box-shadow: 0 0 24px rgba(212,175,55,0.25), 0 10px 30px rgba(0,0,0,0.45);
+  }
+  .star { width: 54px; height: 54px; margin: 0 auto 6px; filter: drop-shadow(0 0 10px rgba(243,220,140,0.9)) drop-shadow(0 0 22px rgba(243,220,140,0.5)); animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.85; } }
+  .hero-kicker { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .hero-title {
+    font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(26px, 8vw, 40px); line-height: 1.1; margin: 6px 0 4px;
+    background: linear-gradient(90deg, #d4af37 0%, #fff3c4 50%, #d4af37 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-year { font-family: 'Cinzel', serif; font-size: clamp(14px, 4vw, 18px); letter-spacing: 6px; color: #fff; opacity: 0.9; }
+  .hero-div { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); font-size: 10px; margin: 12px 0 10px; }
+  .hero-div span { height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .hero-div span:last-child { transform: scaleX(-1); }
+  .hero-church { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(17px, 4.6vw, 22px); color: #fff; }
+  .hero-row { display: flex; justify-content: center; margin-top: 14px; }
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer; border-radius: 20px;
+    background: linear-gradient(135deg, var(--gold), #a07c10); color: #fff; padding: 7px 18px;
+    font-family: 'Open Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+    box-shadow: 0 3px 12px rgba(212,175,55,0.35);
+  }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--night); border: 1px solid var(--gold); color: #fff; font-size: 13px; font-weight: 600; padding: 10px 22px; border-radius: 20px; z-index: 3000; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+
+  /* VERSE */
+  .verse { text-align: center; padding: 18px 16px; border-radius: 12px; background: rgba(155,28,44,0.18); border: 1.5px solid rgba(212,175,55,0.35); }
+  .verse-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(17px, 4.8vw, 23px); line-height: 1.35; color: #fff; }
+  .verse-text em { font-style: normal; font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold2); font-size: 0.95em; }
+  .verse-ref { margin-top: 8px; font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+  /* CAROL BOOK */
+  .book { border-radius: 14px; overflow: hidden; background: rgba(11,20,48,0.92); border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(212,175,55,0.25), 0 8px 28px rgba(0,0,0,0.4); }
+  .book-head { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: linear-gradient(135deg, #a07c10 0%, #f3dc8c 45%, #d4af37 70%, #a07c10 100%); }
+  .book-head::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent); animation: shine 3.4s ease-in-out infinite; }
+  @keyframes shine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
+  .book-ico { width: 40px; height: 40px; border-radius: 50%; background: var(--night); border: 2px solid var(--gold2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .book-k { font-size: 9px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--night); opacity: 0.8; }
+  .book-t { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 900; color: var(--night); }
+  .book-pill { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 12px; background: var(--night); color: var(--gold2); font-family: 'Open Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; vertical-align: middle; }
+  .book-s { font-size: 11px; font-weight: 600; color: var(--night); opacity: 0.75; }
+  .c-list { padding: 4px 10px 10px; }
+  .c-sec { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); padding: 14px 8px 6px; border-bottom: 1px solid rgba(212,175,55,0.25); }
+  .c-sec span { color: rgba(255,255,255,0.4); }
+  .c-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 8px; background: none; border: none; border-bottom: 1px solid rgba(212,175,55,0.1); cursor: pointer; text-align: left; border-radius: 10px; font-family: inherit; transition: background 0.2s; }
+  .c-row:last-child { border-bottom: none; }
+  .c-row:hover, .c-row:active { background: rgba(212,175,55,0.08); }
+  .c-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(155,28,44,0.35); border: 1px solid rgba(212,175,55,0.45); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--gold2); flex-shrink: 0; }
+  .c-title { flex: 1; font-size: 15px; font-weight: 600; color: #fff; line-height: 1.4; }
+  .c-go { color: var(--gold); font-size: 18px; }
+
+  .footer { text-align: center; padding: 14px 24px 0; position: relative; z-index: 2; }
+  .footer p { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 18px; color: var(--gold2); }
+  .footer span { display: block; margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+
+  /* LYRICS VIEWER */
+  .viewer { position: fixed; inset: 0; z-index: 2500; background: linear-gradient(180deg, #070d22 0%, #0b1430 40%, #070d22 100%); display: none; flex-direction: column; }
+  .viewer.open { display: flex; }
+  .v-top { flex-shrink: 0; padding: calc(12px + env(safe-area-inset-top)) 14px 10px; border-bottom: 1px solid rgba(212,175,55,0.25); background: rgba(7,13,34,0.96); }
+  .v-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 720px; margin: 0 auto; }
+  .v-btn { background: rgba(212,175,55,0.12); border: 1.5px solid rgba(212,175,55,0.45); color: var(--gold); border-radius: 20px; padding: 7px 13px; font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; line-height: 1; }
+  .v-btn[disabled] { opacity: 0.3; cursor: default; }
+  .v-count { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .v-size { display: flex; gap: 6px; }
+  .v-title { max-width: 720px; margin: 10px auto 0; font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: #fff; text-align: center; line-height: 1.35; }
+  .v-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 20px 40px; }
+  .lyrics { max-width: 720px; margin: 0 auto; font-size: var(--lyr, 19px); line-height: 1.75; color: #f5f2ea; }
+  .lyrics .ln { margin: 0; }
+  .lyrics .gap { height: 0.9em; }
+  .lyrics .vn { color: var(--gold); font-weight: 700; margin-right: 4px; }
+  .lyrics .ch { color: var(--gold); font-style: italic; font-size: 0.85em; white-space: nowrap; }
+  .lyrics .rep { color: rgba(243,220,140,0.85); font-size: 0.8em; }
+  .v-bottom { flex-shrink: 0; display: flex; justify-content: space-between; gap: 10px; padding: 10px max(14px, calc((100% - 720px) / 2)) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(212,175,55,0.25); background: rgba(7,13,34,0.96); }
+  .v-bottom .v-btn { flex: 0 1 150px; padding: 9px 14px; }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="sg" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#fffbe6"/><stop offset="60%" stop-color="#f3dc8c"/><stop offset="100%" stop-color="#d4af37"/></radialGradient></defs><path fill="url(#sg)" d="M32 2l5.2 21.3L58 32l-20.8 8.7L32 62l-5.2-21.3L6 32l20.8-8.7z"/><path fill="#fff" opacity=".7" d="M32 14l2.4 13.6L46 32l-11.6 4.4L32 50l-2.4-13.6L18 32l11.6-4.4z"/></svg>
+    <p class="hero-kicker">Tampa Bay Christian Fellowship</p>
+    <h1 class="hero-title">Christmas Carols</h1>
+    <p class="hero-year">2026</p>
+    <div class="hero-div" aria-hidden="true"><span></span>✦<span></span></div>
+    <p class="hero-church">Joy to the World, the Lord is come!</p>
+    <div class="hero-row"><button class="share-btn" onclick="shareSite()">&#8679; Share</button></div>
+  </header>
+</div>
+<div class="toast" id="toast">Link copied! 🎄</div>
+
+<div class="wrap">
+  <div class="verse">
+    <p class="verse-text">“<em>Glory</em> to God in the highest,<br>and on earth peace, good will toward men.”</p>
+    <p class="verse-ref">Luke 2:14</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="book" aria-label="Carol Book">
+    <div class="book-head">
+      <div class="book-ico"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f3dc8c" d="M9 3v10.55A4 4 0 1 0 11 17V7h8v6.55A4 4 0 1 0 21 17V3H9z"/></svg></div>
+      <div>
+        <p class="book-k">✦ Sing Along</p>
+        <p class="book-t">Carol Book <span class="book-pill">14 CAROLS</span></p>
+        <p class="book-s">English &amp; Telugu · Tap a carol for lyrics</p>
+      </div>
+    </div>
+    <div class="c-list">
+<p class="c-sec">English Carols <span>9</span></p>
+<button class="c-row" onclick="openSong('1')"><span class="c-num">1</span><span class="c-title">Joy to the World</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('2')"><span class="c-num">2</span><span class="c-title">Silent Night</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('3')"><span class="c-num">3</span><span class="c-title">O Come, All Ye Faithful</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('4')"><span class="c-num">4</span><span class="c-title">Hark! The Herald Angels Sing</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('5')"><span class="c-num">5</span><span class="c-title">God Rest Ye Merry, Gentlemen</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('6')"><span class="c-num">6</span><span class="c-title">O Come, O Come, Emmanuel</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('7')"><span class="c-num">7</span><span class="c-title">Angels We Have Heard on High</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('8')"><span class="c-num">8</span><span class="c-title">We Three Kings</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('9')"><span class="c-num">9</span><span class="c-title">Away in a Manger</span><span class="c-go">&rsaquo;</span></button>
+<p class="c-sec">Telugu Carols · తెలుగు <span>5</span></p>
+<button class="c-row" onclick="openSong('10')"><span class="c-num">10</span><span class="c-title">Oa sadhbhakthulaaraa!</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('11')"><span class="c-num">11</span><span class="c-title">Dhuutha paata paadudii</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('12')"><span class="c-num">12</span><span class="c-title">Srii yaesunDu janminche</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('13')"><span class="c-num">13</span><span class="c-title">Chintha laedhika yaesu puttenu</span><span class="c-go">&rsaquo;</span></button>
+<button class="c-row" onclick="openSong('14')"><span class="c-num">14</span><span class="c-title">Thoorpu Diku Chukka Butte</span><span class="c-go">&rsaquo;</span></button>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <p>Merry Christmas! 🎄</p>
+  <span>Tampa Bay Christian Fellowship</span>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <div class="v-top">
+    <div class="v-bar">
+      <button class="v-btn" onclick="closeSong()">&#x2715; Close</button>
+      <span class="v-count" id="v-count"></span>
+      <div class="v-size"><button class="v-btn" onclick="fontStep(-1)" aria-label="Smaller text">A&minus;</button><button class="v-btn" onclick="fontStep(1)" aria-label="Larger text">A+</button></div>
+    </div>
+    <p class="v-title" id="v-title"></p>
+  </div>
+  <div class="v-body" id="v-body"><div class="lyrics" id="lyrics"></div></div>
+  <div class="v-bottom">
+    <button class="v-btn" id="v-prev" onclick="stepSong(-1)">&lsaquo; Previous</button>
+    <button class="v-btn" id="v-next" onclick="stepSong(1)">Next &rsaquo;</button>
+  </div>
+</div>
+
+<script>
+var SONGS = [{"n": 1, "title": "Joy to the World", "lyrics": "Joy to the World, the Lord is come!\nLet earth receive her King;\nLet every heart prepare Him room,\nAnd Heaven and nature sing,\nAnd Heaven and nature sing,\nAnd Heaven, and Heaven, and nature sing.\n\nJoy to the World, the Savior reigns!\nLet men their songs employ;\nWhile fields and floods, rocks, hills and plains\nRepeat the sounding joy,\nRepeat the sounding joy,\nRepeat, repeat, the sounding joy.\n\nHe rules the world with truth and grace,\nAnd makes the nations prove\nThe glories of His righteousness,\nAnd wonders of His love,\nAnd wonders of His love,\nAnd wonders, wonders, of His love.", "lang": "en", "id": "1"}, {"n": 2, "title": "Silent Night", "lyrics": "Silent night, holy night\nAll is calm, all is bright\nRound yon Virgin Mother and Child\nHoly Infant so tender and mild\nSleep in heavenly peace\nSleep in heavenly peace\n\nSilent night, holy night!\nShepherds quake at the sight\nGlories stream from heaven afar\nHeavenly hosts sing Alleluia!\nChrist, the Savior is born\nChrist, the Savior is born\n\nSilent night, holy night\nSon of God, love's pure light\nRadiant beams from Thy holy face\nWith the dawn of redeeming grace\nJesus, Lord, at Thy birth\nJesus, Lord, at Thy birth", "lang": "en", "id": "2"}, {"n": 3, "title": "O Come, All Ye Faithful", "lyrics": "Oh, come, all ye faithful,\nJoyful and triumphant!\nOh, come ye, oh, come ye to Bethlehem.\nCome and behold him\nBorn the king of angels:\nOh, come, let us adore him,\nOh, come, let us adore him,\nOh, come, let us adore him,\nChrist the Lord.\n\nSing, choirs of angels,\nSing in exultation,\nSing, all ye citizens of heaven above!\nGlory to God\nIn the highest:\nOh, come, let us adore him,\nOh, come, let us adore him,\nOh, come, let us adore him,\nChrist the Lord.\n\nYea, Lord, we greet thee,\nBorn this happy morning;\nJesus, to thee be glory given!\nWord of the Father,\nNow in flesh appearing!\nOh, come, let us adore him,\nOh, come, let us adore him,\nOh, come, let us adore him,\nChrist the Lord.", "lang": "en", "id": "3"}, {"n": 4, "title": "Hark! The Herald Angels Sing", "lyrics": "Hark the herald angels sing\n\"Glory to the newborn King!\nPeace on earth and mercy mild\nGod and sinners reconciled\"\nJoyful, all ye nations rise\nJoin the triumph of the skies\nWith the angelic host proclaim:\n\"Christ is born in Bethlehem\"\nHark! The herald angels sing\n\"Glory to the newborn King!\"\n\nChrist by highest heav'n adored\nChrist the everlasting Lord!\nLate in time behold Him come\nOffspring of a Virgin's womb\nVeiled in flesh the Godhead see\nHail the incarnate Deity\nPleased as man with man to dwell\nJesus, our Emmanuel\nHark! The herald angels sing\n\"Glory to the newborn King!\"\n\nHail the heav'n-born Prince of Peace!\nHail the Son of Righteousness!\nLight and life to all He brings\nRis'n with healing in His wings\nMild He lays His glory by\nBorn that man no more may die\nBorn to raise the sons of earth\nBorn to give them second birth\nHark! The herald angels sing\n\"Glory to the newborn King!\"", "lang": "en", "id": "4"}, {"n": 5, "title": "God Rest Ye Merry, Gentlemen", "lyrics": "God rest ye merry, gentlemen\nLet nothing you dismay\nRemember, Christ, our Savior\nWas born on Christmas day\nTo save us all from Satan's power\nWhen we were gone astray\nO tidings of comfort and joy,\nComfort and joy\nO tidings of comfort and joy\n\nIn Bethlehem, in Israel,\nThis blessed Babe was born\nAnd laid within a manger\nUpon this blessed morn\nThe which His Mother Mary\nDid nothing take in scorn\nO tidings of comfort and joy,\nComfort and joy\nO tidings of comfort and joy\n\nFrom God our Heavenly Father\nA blessed Angel came;\nAnd unto certain Shepherds\nBrought tidings of the same:\nHow that in Bethlehem was born\nThe Son of God by Name.\nO tidings of comfort and joy,\nComfort and joy\nO tidings of comfort and joy", "lang": "en", "id": "5"}, {"n": 6, "title": "O Come, O Come, Emmanuel", "lyrics": "Oh, come, oh, come, Emmanuel,\nAnd ransom captive Israel,\nThat mourns in lonely exile here\nUntil the Son of God appear.\nRejoice! Rejoice! Emmanuel\nShall come to you, O Israel!\n\nOh, come, our Wisdom from on high,\nWho ordered all things mightily.\nTo us the path of knowledge show,\nand teach us in her ways to go.\nRejoice! Rejoice! Emmanuel\nShall come to you, O Israel!", "lang": "en", "id": "6"}, {"n": 7, "title": "Angels We Have Heard on High", "lyrics": "Angels we have heard on high\nSweetly singing over the plain\nAnd the mountains in reply\nEchoing their joyous strains\n\nGlo, glo, glo, Gloria\nIn excelsis Deo\nOh, no, yeah, yeah\n\nShepards, why this jubilee\nWhy your joyous song prolong\nWhat the gladsome tidings be, oh\nThat inspire your heavenly, heavenly song, oh\n\nOh, come to Bethlehem and see\nHim whose birth the angels sing, oh\nCome on adore on bended knee\nChrist, the Lord, our new born King\n\nOn the day, that Christ was born\nThe angels sang such a heavenly song\nIn excelsis Deo, oh", "lang": "en", "id": "7"}, {"n": 8, "title": "We Three Kings", "lyrics": "We three kings of Orient are\nBearing gifts we traverse afar\nField and fountain, moor and mountain\nFollowing yonder star\n\nO Star of wonder, star of night\nStar with royal beauty bright\nWestward leading, still proceeding\nGuide us to thy Perfect Light\n\nBorn a King on Bethlehem's plain\nGold I bring to crown Him again\nKing forever, ceasing never\nOver us all to reign\n\nO Star of wonder, star of night\nStar with royal beauty bright\nWestward leading, still proceeding\nGuide us to Thy perfect light\n\nGlorious now behold Him arise\nKing and God and Sacrifice\nAlleluia, Alleluia\nEarth to heav'n replies\n\nO Star of wonder, star of night\nStar with royal beauty bright\nWestward leading, still proceeding\nGuide us to Thy perfect light", "lang": "en", "id": "8"}, {"n": 9, "title": "Away in a Manger", "lyrics": "Away in a manger,\nNo crib for His bed,\nThe little Lord Jesus\nLaid down His sweet head;\nThe stars in the heavens\nLooked down where He lay,\nThe little Lord Jesus\nAsleep on the hay.\n\nThe cattle are lowing,\nThe poor Baby wakes,\nBut little Lord Jesus,\nNo crying He makes.\nI love Thee, Lord Jesus;\nLook down from the sky\nAnd stay by my cradle\nTill morning is nigh.", "lang": "en", "id": "9"}, {"n": 10, "title": "Oa sadhbhakthulaaraa!", "lyrics": "1. Oa sadhbhakthulaaraa! - loaka raksha kundu\nbethlaehaemandhu naedu jan-minchen\nraajaadhi raaju - prabhuvaina yaesu\nnamskarimpa randi - namaska-rimparandi\nnamaskarimpa randi yuth-saahamuthoa\n\n2. Sarvaesvarundu - nara ruupa metthi\nkanyaku putti naedu vaenchaesen\nmaanava janma - metthina sri yaesuu\nniiku namaskarinchi - niiku na-maskarinchi\nniiku namaskarinchi puujinthu-mu\n\n3. Oa dhuutha laaraa! -uthsahinchi paadi\nrakshakundaina yaesun nuth yinchudi\nparaathparundaa - niiku stoathramanchu\nnamskarimpa randi - namska-rimpa randi\nnamskarimpa randi yuth-saahamuthoa", "lang": "te", "id": "10"}, {"n": 11, "title": "Dhuutha paata paadudii", "lyrics": "Dhuutha paata paadudii - rakshakunu sthinchudii\naa prabhundu puttenu - bethlae haemu nandhunan\nbhuujanambu kellanu - sowkhya sambra maayenu\naakasambu nandhuna - mroagu paata chaatudii\ndhuutha paata paadudii - rakshakun stuthinchudii\n\n2. Uurdhva loaka mandhuna - golva gaanu suddhulu\nanthya kaalamandhuna - kanya garbha mandhuna\nputti natti rakshakaa - oa eimmaanu yael prabhoa\noa naraavathaarudaa - ninnu nenna sakhyamaa?\ndhuutha paata paadudii - rakshakun stuthinchudii\n\n3. Raavae niithi suuryudaa - raavae dhaeva puthrudaa\nniidhu raaka vallanu - loaka soukhya maayenu\nbhuu nivaasulandharu - mruthyu bhiithi gelthuru\nninnu nammu vaariki - aathma suddhi kalugunu\ndhuutha paata paadudii -rakshakun stuthinchudii", "lang": "te", "id": "11"}, {"n": 12, "title": "Srii yaesunDu janminche", "lyrics": "1. Srii yaesunDu janminche raeyiloa –naedu-paayaka\nbethlaehae manuuriloa Srii yaesundu\n\n2. Kanniya mariyamma garbha mandhuna – ei- mmaa nu\nyaelanedi naamamandhuna Srii yae-sundu\n\n3. Sathramandhuna pasuvula saala yandhuna – dhaeva –\nputhrundu manuju daaye nandhuna Srii yaesundu\n\n4. Patti potthi guddalathoa juttabadi – pasula – thottiloa\nparunda pettabadi Srii yaesundu\n\n5. Golla lellaru migula bhiithillagaa –dhelpe- goppa vaartha\ndhuutha challaga- Srii yaesundu\n\n6. Mana korakka sisuvu puttenu –dharanu- mana\ndhoashamulanu poagattanu Srii yae-sundu\n\n7. Paraloakapu sainyambu guudenu – minta – vara rakshakuni\nguurchi paadenu -Srii yaesundu", "lang": "te", "id": "12"}, {"n": 13, "title": "Chintha laedhika yaesu puttenu", "lyrics": "Chintha laedhika yaesu puttenu – vintha-ganu bethlaehaem andhuna= chentha jaeranu randi sarva janaangamaa – san-thasa mondhumaa\n\n1. Dhuutha thelpenu gollalaku subha-vaatrha naa dhivasambu vinthagaa – khyaathi miiranu vaaru yaesuni gaanchiri –sthuthu lonarinchiri\n\n2. Chukka ganugoni jnaanulenthoa mak-kuvathoa naa prabhuni ganugona = cak-kagaa bethlehaemu puramuna jocchiri –kaanuka licchiri\n\n3. Kanya garbhamu nandhu puttenu – karuna gala rakshakudu kriisthudu = dhanyu lagutaku randi vaegame dhiinu-lai –sarva maanyulai\n\n4. Papa mellanu pariharimpanu – para-ma rakshaku davatharinch enu = dhaapu chaerina vaari kidu gadu bhaagyamu – moaksha bhaagyamu", "lang": "te", "id": "13"}, {"n": 14, "title": "Thoorpu Diku Chukka Butte", "lyrics": "Thoorpu Diku Chukka Butte\nMerammaa – O Mariyamma (2)\nChukkanu Joochi Memu Vachchinaamu\nMokki Povutaku (2)    ||Thoorpu Diku||\n\nBethlehemu Puramu Loni\nBaaludamma – Goppa Baaludamma (2)\nMana Paapamula Baapa Puttenamma\nMahimavanthudamma (2)       ||Thoorpu Diku||\n\nPashuvula Paakaloni\nBaaludamma – Paaparahithudamma (2)\nPaapambu Baapanu Puttenamma\nSathyavanthudamma (2)         ||Thoorpu Diku||\n\nBangaaram Saambraani Bolam\nThechchinaamu – Baala Yesu Noddaku (2)\nBangaaru Paadamula Mrokkedamu\nBahuga Paadedamu (2)          ||Thoorpu Diku||", "lang": "te", "id": "14"}];
+var curSong = 0;
+function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renderLyrics(text) {
+  return text.split('\n').map(function (l) {
+    if (!l.trim()) return '<div class="gap"></div>';
+    var h = esc(l);
+    h = h.replace(/^(\d+)\.\s*/, '<span class="vn">$1.</span>');
+    h = h.replace(/\|\|([^|]*)\|\|/g, '<span class="ch">||$1||</span>');
+    h = h.replace(/\((\d)\)/g, '<span class="rep">($1)</span>');
+    return '<p class="ln">' + h + '</p>';
+  }).join('');
+}
+function showSong(id) {
+  id = String(id); var i = SONGS.findIndex(function (x) { return x.id === id; });
+  if (i < 0) return;
+  curSong = i; var s = SONGS[i];
+  document.getElementById('v-count').textContent = (s.lang === 'te' ? 'Telugu · ' : 'English · ') + 'Carol ' + s.n + ' of ' + SONGS.length;
+  document.getElementById('v-title').textContent = s.title;
+  document.getElementById('lyrics').innerHTML = renderLyrics(s.lyrics);
+  document.getElementById('v-body').scrollTop = 0;
+  document.getElementById('v-prev').disabled = i === 0;
+  document.getElementById('v-next').disabled = i === SONGS.length - 1;
+  document.getElementById('viewer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function hideSong() { document.getElementById('viewer').classList.remove('open'); document.body.style.overflow = ''; }
+function openSong(id) { if (location.hash === '#carol-' + id) showSong(id); else location.hash = 'carol-' + id; }
+function closeSong() { if (/^#carol-\d+$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); hideSong(); }
+function stepSong(d) { var j = curSong + d; if (j >= 0 && j < SONGS.length) { history.replaceState(null, '', '#carol-' + SONGS[j].id); showSong(SONGS[j].id); } }
+function route() { var m = location.hash.match(/^#carol-(\d+)$/); if (m) showSong(m[1]); else hideSong(); }
+window.addEventListener('hashchange', route);
+var lyrSize = 19;
+try { var sv = parseInt(localStorage.getItem('tbcf-lyr'), 10); if (sv >= 14 && sv <= 34) lyrSize = sv; } catch (e) {}
+function applySize() { document.getElementById('lyrics').style.setProperty('--lyr', lyrSize + 'px'); }
+function fontStep(d) { lyrSize = Math.max(14, Math.min(34, lyrSize + d * 2)); applySize(); try { localStorage.setItem('tbcf-lyr', lyrSize); } catch (e) {} }
+applySize();
+(function () {
+  var b = document.getElementById('v-body'), x0 = null, y0 = null;
+  b.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  b.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) stepSong(dx < 0 ? 1 : -1); x0 = null;
+  }, { passive: true });
+})();
+document.addEventListener('keydown', function (e) {
+  if (!document.getElementById('viewer').classList.contains('open')) return;
+  if (e.key === 'ArrowRight') stepSong(1); else if (e.key === 'ArrowLeft') stepSong(-1); else if (e.key === 'Escape') closeSong();
+});
+function shareSite() {
+  var url = location.origin + location.pathname;
+  function copy() {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(url).then(function () { var t = document.getElementById('toast'); t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2500); }).catch(function(){});
+  }
+  if (navigator.share) navigator.share({ title: 'Christmas Carols 2026 · TBCF', text: '🎄 Christmas Carols 2026 · Tampa Bay Christian Fellowship', url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+  else copy();
+}
+(function () {
+  var box = document.getElementById('snow'), n = window.innerWidth < 500 ? 22 : 40;
+  for (var i = 0; i < n; i++) {
+    var f = document.createElement('span'); f.className = 'flake'; f.textContent = i % 3 ? '•' : '❄';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (6 + Math.random() * 10) + 'px';
+    f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    f.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    f.style.animationDuration = (9 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 18) + 's';
+    box.appendChild(f);
+  }
+})();
+route();
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@
   .links { display: flex; align-items: center; gap: 4px; list-style: none; }
   .links a { display: block; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink); transition: background .2s, color .2s; }
   .links a:hover { background: rgba(15,90,100,0.07); color: var(--teal); }
-  .links a.cta { background: var(--teal); color: #fff; margin-left: 6px; }
+  .links a.cta { background: var(--teal); color: #fff; margin-left: 6px; padding: 7px 14px; border-radius: 20px; font-size: 12.5px; }
   .links a.cta:hover { background: var(--teal2); color: #fff; }
   .burger { display: none; width: 42px; height: 42px; border: 0; background: none; cursor: pointer; border-radius: 8px; }
   .burger span { display: block; width: 22px; height: 2px; margin: 5px auto; background: var(--teal); border-radius: 2px; transition: transform .25s, opacity .25s; }
@@ -54,19 +54,19 @@
   .h-t { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(26px, 7vw, 46px); line-height: 1.15; margin: 10px auto 12px; max-width: 760px; }
   .h-t em { font-style: normal; color: #f3dc8c; }
   .h-s { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(16px, 4.4vw, 21px); color: rgba(255,255,255,0.9); }
-  .h-when { display: inline-block; margin-top: 16px; padding: 8px 18px; border-radius: 24px; background: rgba(255,255,255,0.12); border: 1px solid rgba(243,220,140,0.55); font-size: 14px; font-weight: 600; color: #fff; }
+  .h-when { display: inline-block; margin-top: 14px; padding: 6px 14px; border-radius: 20px; background: rgba(255,255,255,0.10); border: 1px solid rgba(243,220,140,0.4); font-size: 12.5px; font-weight: 600; letter-spacing: 0.2px; color: #fff; }
   .h-when b { color: #f3dc8c; }
   .card p b { color: var(--teal); }
-  .v-when { display: inline-block; margin: 12px 0 0; padding: 6px 16px; border-radius: 20px; background: rgba(15,90,100,0.08); font-size: 13px; font-weight: 700; color: var(--teal); }
-  .h-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-  .btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 22px; border-radius: 30px; font-size: 13px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; text-decoration: none; transition: transform .2s, background .2s; }
+  .v-when { display: inline-block; margin: 12px 0 0; padding: 4px 12px; border-radius: 16px; background: rgba(15,90,100,0.07); border: 1px solid rgba(15,90,100,0.15); font-size: 12px; font-weight: 700; color: var(--teal); }
+  .h-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px; border-radius: 30px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: transform .2s, background .2s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn.gold { background: linear-gradient(135deg, #e3c158, #b8901f); color: #1d1606; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
-  .btn.line { border: 1.5px solid rgba(255,255,255,0.75); color: #fff; }
+  .btn.gold { background: linear-gradient(135deg, #e3c158, #b8901f); color: #1d1606; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
+  .btn.line { border: 1px solid rgba(255,255,255,0.6); color: #fff; }
   .btn.line:hover { background: rgba(255,255,255,0.12); }
-  .btn.teal { background: var(--teal); color: #fff; box-shadow: 0 4px 14px rgba(15,90,100,0.28); }
+  .btn.teal { background: var(--teal); color: #fff; box-shadow: 0 2px 8px rgba(15,90,100,0.2); }
   .btn.teal:hover { background: var(--teal2); }
-  .btn.out { border: 1.5px solid var(--teal); color: var(--teal); background: #fff; }
+  .btn.out { border: 1px solid var(--teal); color: var(--teal); background: #fff; }
 
   /* SECTIONS */
   section { padding: 34px 0; }
@@ -117,7 +117,7 @@
   .v-addr b { color: var(--ink); }
   .v-line { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--teal); text-decoration: none; padding: 8px 0; }
   .v-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .v-btns .btn { padding: 10px 16px; font-size: 11.5px; }
+  .v-btns .btn { padding: 7px 14px; font-size: 10.5px; }
   @media (max-width: 760px) { .visit { grid-template-columns: 1fr; } }
 
   .verse { text-align: center; padding: 20px 24px; border-radius: 6px; max-width: 760px; margin: 0 auto;

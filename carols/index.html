@@ -167,7 +167,7 @@
 </svg></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">🏠 Home</a><span>›</span><b>Christmas Carols</b></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a class="js-home" href="/">🏠 Home</a><span>›</span><b>Christmas Carols</b></nav>
 
 <div class="wrap">
   <header class="hero">
@@ -231,7 +231,7 @@
 <footer class="footer">
   <p class="one">“Your word is a lamp to my feet and a light to my path.”</p>
   <span>Psalm 119:105</span>
-  <a class="home-link" href="/">&larr; TBCF Home</a>
+  <a class="home-link js-home" href="/">&larr; TBCF Home</a>
 </footer>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true">
@@ -334,6 +334,9 @@ function shareSite() {
   }
 })();
 route();
+</script>
+<script>
+  try { var h = sessionStorage.getItem('tbcfHome'); if (h && /^\/(tbcf)?$/i.test(h)) document.querySelectorAll('.js-home').forEach(function (a) { a.setAttribute('href', h); }); } catch (e) {}
 </script>
 </body>
 </html>

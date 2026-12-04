@@ -137,11 +137,11 @@
   .copy { margin-top: 14px; font-size: 11.5px; color: rgba(255,255,255,0.55); letter-spacing: 0.5px; }
 </style>
 </head>
-<body>
+<body id="top">
 
 <nav class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Tampa Bay Christian Fellowship home">
+    <a class="brand" href="#top" aria-label="Tampa Bay Christian Fellowship home">
       <img src="/logo.png" alt="" width="42" height="42">
       <span><b>TBCF</b><small>Tampa Bay Christian Fellowship</small></span>
     </a>
@@ -282,6 +282,8 @@
   var nav = document.getElementById('nav'), burger = document.getElementById('burger');
   burger.addEventListener('click', function () { var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
   document.querySelectorAll('.links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }); });
+  document.querySelector('.brand').addEventListener('click', function (e) { e.preventDefault(); nav.classList.remove('open'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  try { sessionStorage.setItem('tbcfHome', location.pathname || '/'); } catch (e) {}
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>

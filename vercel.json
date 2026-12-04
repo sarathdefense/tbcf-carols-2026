@@ -1,6 +1,3 @@
 {
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/", "destination": "/carols", "permanent": false }
-  ]
+  "trailingSlash": false
 }

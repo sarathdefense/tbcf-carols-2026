@@ -37,7 +37,7 @@
   .nav.open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav.open .burger span:nth-child(2) { opacity: 0; }
   .nav.open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  @media (max-width: 920px) {
+  @media (max-width: 1080px) {
     .burger { display: block; }
     .links { position: absolute; top: 70px; left: 12px; right: 12px; flex-direction: column; align-items: stretch; gap: 2px; background: #fff; border: 1px solid rgba(15,90,100,0.10); border-radius: 16px; box-shadow: 0 16px 36px rgba(15,60,70,0.18); padding: 8px; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(-6px); transition: max-height .3s, opacity .25s, transform .25s; pointer-events: none; }
     .nav.open .links { max-height: 420px; opacity: 1; transform: none; pointer-events: auto; }
@@ -186,8 +186,9 @@
     <ul class="links" id="links">
       <li><a href="#verse">Verse of the Day</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="/carols">Christmas Carols</a></li>
+      <li class="seasonal"><a href="/carols">Christmas Carols</a></li>
       <li><a href="#connect">Connect</a></li>
+      <li><a href="/past-events">Past Events</a></li>
       <li><a class="cta" href="#visit">Plan Your Visit</a></li>
     </ul>
   </div>
@@ -237,7 +238,7 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band seasonal" id="christmas">
   <div class="wrap">
     <p class="eyebrow">Featured</p>
     <h2 class="s-title">This Christmas</h2>
@@ -320,7 +321,7 @@
   <div class="f-brand"><img src="/logo.png" alt="" width="38" height="38"> Tampa Bay Christian Fellowship</div>
   <p class="f-motto">Growing in Christ · Proclaiming the Gospel · Living the Word</p>
   <div class="f-links">
-    <a href="#verse">Daily Verse</a><a href="#about">About</a><a href="/carols">Carols</a><a href="#connect">Connect</a><a href="#visit">Visit</a>
+    <a href="#verse">Daily Verse</a><a href="#about">About</a><a class="seasonal" href="/carols">Carols</a><a href="#connect">Connect</a><a href="/past-events">Events</a><a href="#visit">Visit</a>
   </div>
   <p class="copy">© <span id="yr"></span> Tampa Bay Christian Fellowship · Seffner, FL</p>
 </footer>
@@ -337,8 +338,13 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   // Always start at the top on load/refresh; in-page links scroll without adding #hash to the address
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  // Christmas items show only Dec 1 – Jan 6
+  (function () { var d = new Date(), m = d.getMonth(); var inSeason = m === 11 || (m === 0 && d.getDate() <= 6);
+    if (!inSeason) document.querySelectorAll('.seasonal').forEach(function (el) { el.style.display = 'none'; }); })();
+  var go = null; try { go = new URLSearchParams(location.search).get('go'); } catch (e) {}
+  if (location.hash || go) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   window.scrollTo(0, 0);
+  if (go && document.getElementById(go)) setTimeout(function () { document.getElementById(go).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
   window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {

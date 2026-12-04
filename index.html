@@ -68,6 +68,19 @@
   .btn.teal:hover { background: var(--teal2); }
   .btn.out { border: 1px solid var(--teal); color: var(--teal); background: #fff; }
 
+  .votd-wrap { padding: 0; margin-top: -18px; position: relative; z-index: 2; }
+  .votd { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 18px 22px 16px; border: 1px solid rgba(184,144,31,0.35); border-top: 3px solid var(--gold2); box-shadow: 0 12px 30px rgba(15,60,70,0.14); text-align: center; }
+  .votd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .votd-k { font-size: 10.5px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+  .votd-date { font-size: 11px; font-weight: 600; color: #8a9496; }
+  .votd-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(18px, 4.8vw, 22px); line-height: 1.45; color: var(--ink); }
+  .votd-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(184,144,31,0.2); }
+  .votd-ref { font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; color: var(--teal); letter-spacing: 1px; }
+  .votd-ref small { font-family: 'Open Sans', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 1px; color: #8a9496; margin-left: 4px; }
+  .votd-share { border: 1px solid rgba(15,90,100,0.35); background: #fff; color: var(--teal); border-radius: 16px; padding: 4px 12px; font: 700 10.5px 'Open Sans', sans-serif; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+  .votd-share:hover { background: rgba(15,90,100,0.06); }
+  .nkjv { margin-top: 8px; font-size: 10px; color: rgba(255,255,255,0.45); }
+
   /* SECTIONS */
   section { padding: 34px 0; }
   .eyebrow { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
@@ -167,6 +180,20 @@
     <a class="btn line" href="/carols">🎄 Christmas Carols</a>
   </div>
 </header>
+
+
+<section class="votd-wrap" aria-label="Verse of the Day">
+  <div class="wrap">
+    <div class="votd">
+      <div class="votd-top"><span class="votd-k">✦ Verse of the Day</span><span class="votd-date" id="votdDate"></span></div>
+      <p class="votd-text" id="votdText"></p>
+      <div class="votd-foot">
+        <span class="votd-ref" id="votdRef"></span>
+        <button class="votd-share" id="votdShare" type="button">Share</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="about">
   <div class="wrap">
@@ -275,6 +302,7 @@
     <a href="#about">About</a><a href="#connect">Connect</a><a href="/carols">Christmas Carols</a><a href="#visit">Visit</a><a href="#contact">Contact</a>
   </div>
   <a class="social" href="https://www.facebook.com/share/1FAgquAbBT/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 12.9l.4-2.8h-2.7V8.3c0-.8.4-1.5 1.6-1.5h1.2V4.4s-1.1-.2-2.2-.2c-2.2 0-3.7 1.4-3.7 3.8v2.1H7.3v2.8h2.4V20h3.1v-7.1h2.3z" fill="#fff"/></svg></a>
+  <p class="nkjv">Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
   <p class="copy">© <span id="yr"></span> Tampa Bay Christian Fellowship · Seffner, FL</p>
 </footer>
 
@@ -284,6 +312,53 @@
   document.querySelectorAll('.links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }); });
   document.querySelector('.brand').addEventListener('click', function (e) { e.preventDefault(); nav.classList.remove('open'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   try { sessionStorage.setItem('tbcfHome', location.pathname || '/'); } catch (e) {}
+
+  var VERSES = [
+    ["For God so loved the world that He gave His only begotten Son, that whoever believes in Him should not perish but have everlasting life.", "John 3:16"],
+    ["The LORD is my shepherd; I shall not want.", "Psalm 23:1"],
+    ["Trust in the LORD with all your heart, and lean not on your own understanding; in all your ways acknowledge Him, and He shall direct your paths.", "Proverbs 3:5–6"],
+    ["I can do all things through Christ who strengthens me.", "Philippians 4:13"],
+    ["But those who wait on the LORD shall renew their strength; they shall mount up with wings like eagles, they shall run and not be weary, they shall walk and not faint.", "Isaiah 40:31"],
+    ["And we know that all things work together for good to those who love God, to those who are the called according to His purpose.", "Romans 8:28"],
+    ["For I know the thoughts that I think toward you, says the LORD, thoughts of peace and not of evil, to give you a future and a hope.", "Jeremiah 29:11"],
+    ["Come to Me, all you who labor and are heavy laden, and I will give you rest.", "Matthew 11:28"],
+    ["Be strong and of good courage; do not be afraid, nor be dismayed, for the LORD your God is with you wherever you go.", "Joshua 1:9"],
+    ["God is our refuge and strength, a very present help in trouble.", "Psalm 46:1"],
+    ["Your word I have hidden in my heart, that I might not sin against You.", "Psalm 119:11"],
+    ["But God demonstrates His own love toward us, in that while we were still sinners, Christ died for us.", "Romans 5:8"],
+    ["For by grace you have been saved through faith, and that not of yourselves; it is the gift of God, not of works, lest anyone should boast.", "Ephesians 2:8–9"],
+    ["But seek first the kingdom of God and His righteousness, and all these things shall be added to you.", "Matthew 6:33"],
+    ["Your word is a lamp to my feet and a light to my path.", "Psalm 119:105"],
+    ["Fear not, for I am with you; be not dismayed, for I am your God. I will strengthen you, yes, I will help you, I will uphold you with My righteous right hand.", "Isaiah 41:10"],
+    ["Jesus said to him, “I am the way, the truth, and the life. No one comes to the Father except through Me.”", "John 14:6"],
+    ["Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God; and the peace of God, which surpasses all understanding, will guard your hearts and minds through Christ Jesus.", "Philippians 4:6–7"],
+    ["Now faith is the substance of things hoped for, the evidence of things not seen.", "Hebrews 11:1"],
+    ["Through the LORD’s mercies we are not consumed, because His compassions fail not. They are new every morning; great is Your faithfulness.", "Lamentations 3:22–23"],
+    ["If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.", "1 John 1:9"],
+    ["And do not be conformed to this world, but be transformed by the renewing of your mind, that you may prove what is that good and acceptable and perfect will of God.", "Romans 12:2"],
+    ["Delight yourself also in the LORD, and He shall give you the desires of your heart.", "Psalm 37:4"],
+    ["Therefore, if anyone is in Christ, he is a new creation; old things have passed away; behold, all things have become new.", "2 Corinthians 5:17"],
+    ["This is the day the LORD has made; we will rejoice and be glad in it.", "Psalm 118:24"],
+    ["For the word of God is living and powerful, and sharper than any two-edged sword.", "Hebrews 4:12"],
+    ["But be doers of the word, and not hearers only, deceiving yourselves.", "James 1:22"],
+    ["He has shown you, O man, what is good; and what does the LORD require of you but to do justly, to love mercy, and to walk humbly with your God?", "Micah 6:8"],
+    ["Let your light so shine before men, that they may see your good works and glorify your Father in heaven.", "Matthew 5:16"],
+    ["Casting all your care upon Him, for He cares for you.", "1 Peter 5:7"],
+    ["The LORD bless you and keep you; the LORD make His face shine upon you, and be gracious to you; the LORD lift up His countenance upon you, and give you peace.", "Numbers 6:24–26"]
+  ];
+  (function () {
+    var now = new Date(), start = new Date(now.getFullYear(), 0, 0);
+    var day = Math.floor((now - start) / 86400000);
+    var v = VERSES[day % VERSES.length];
+    document.getElementById('votdText').textContent = '“' + v[0] + '”';
+    document.getElementById('votdRef').innerHTML = v[1] + ' <small>NKJV</small>';
+    document.getElementById('votdDate').textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    document.getElementById('votdShare').addEventListener('click', function () {
+      var msg = '“' + v[0] + '” — ' + v[1] + ' (NKJV)\n\nVerse of the Day · Tampa Bay Christian Fellowship\n' + location.href.split('#')[0];
+      if (navigator.share) { navigator.share({ text: msg }).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(msg); this.textContent = 'Copied!'; var b = this; setTimeout(function () { b.textContent = 'Share'; }, 1800); }
+    });
+  })();
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>

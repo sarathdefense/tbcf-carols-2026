@@ -219,10 +219,10 @@
     <p class="pe-sub">Look back at our recent gatherings, songs and celebrations.</p>
   </div>
   <div class="events">
-    <a class="ev" href="/carols">
+    <a class="ev after-season" id="evCarols" href="/carols">
       <div class="ic">🎄</div>
       <div class="ev-b">
-        <p class="ev-date">December 2026<span class="now seasonal-now">NOW</span></p>
+        <p class="ev-date" id="carolsDate">December</p>
         <h3>Christmas Carols</h3>
         <p>Sing along with English &amp; Telugu carol lyrics.</p>
       </div>
@@ -255,8 +255,10 @@
   document.addEventListener('click', function (e) { if (!nav.contains(e.target)) closeMenu(); });
   window.addEventListener('scroll', closeMenu, { passive: true });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-  (function () { var d = new Date(), m = d.getMonth(); var inSeason = m === 11 || (m === 0 && d.getDate() <= 6);
-    if (!inSeason) document.querySelectorAll('.seasonal, .seasonal-now').forEach(function (el) { el.style.display = 'none'; }); })();
+  // Christmas Carols becomes a past event only after the season (Dec 1 – Jan 6) ends
+  (function () { var d = new Date(), m = d.getMonth(), y = d.getFullYear(); var inSeason = m === 11 || (m === 0 && d.getDate() <= 6);
+    if (inSeason) { document.getElementById('evCarols').style.display = 'none'; }
+    else { document.querySelectorAll('.seasonal').forEach(function (el) { el.style.display = 'none'; }); document.getElementById('carolsDate').textContent = 'December ' + (y - 1); } })();
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>

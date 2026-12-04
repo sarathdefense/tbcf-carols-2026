@@ -1,7 +1,7 @@
 {
   "trailingSlash": false,
   "redirects": [
-    { "source": "/", "destination": "/tbcf", "permanent": false }
+    { "source": "/", "has": [{ "type": "host", "value": "(www\\.)?ficf\\.info" }], "destination": "/tbcf", "permanent": false }
   ],
   "rewrites": [
     { "source": "/tbcf", "destination": "/index.html" },

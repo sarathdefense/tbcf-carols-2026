@@ -132,8 +132,12 @@
   .v-addr { font-size: 14px; line-height: 1.65; color: var(--muted); }
   .v-addr b { color: var(--ink); }
   .v-line { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--teal); text-decoration: none; padding: 8px 0; }
-  .v-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .v-btns .btn { padding: 7px 14px; font-size: 10.5px; }
+  .v-one { max-width: 560px; margin: 0 auto; padding-left: 12px; padding-right: 12px; }
+  .v-contact { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(184,144,31,0.2); }
+  .v-contact a { font-size: 13.5px; font-weight: 700; color: var(--teal); text-decoration: none; }
+  .v-dot { color: var(--gold2); }
+  .v-btns { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+  .v-btns .btn { padding: 7px 11px; font-size: 10px; letter-spacing: 0.6px; }
   @media (max-width: 760px) { .visit { grid-template-columns: 1fr; } }
 
   .verse { text-align: center; padding: 20px 24px; border-radius: 6px; max-width: 760px; margin: 0 auto;
@@ -266,24 +270,20 @@
     <p class="eyebrow">Plan Your Visit</p>
     <h2 class="s-title">Find Us</h2>
     <div class="s-div"></div>
-    <div class="visit">
-      <div class="v-box">
-        <h3>📍 Location</h3>
-        <p class="v-name">Tampa Bay Christian Fellowship</p>
-        <p class="v-addr"><b>Wilson Center</b><br>First Free Will Baptist Church<br>11605 E US-92, Seffner, FL 33584</p>
-        <p class="v-when">🗓️ Every Saturday Evening at 6 PM</p>
-        <div class="v-btns">
-          <a class="btn teal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wilson+Center,+First+Free+Will+Baptist+Church,+11605+E+US-92,+Seffner,+FL+33584" target="_blank" rel="noopener">🧭 Directions</a>
-        </div>
+    <div class="v-box v-one" id="contact">
+      <h3>📍 Location &amp; Contact</h3>
+      <p class="v-name">Tampa Bay Christian Fellowship</p>
+      <p class="v-addr"><b>Wilson Center</b><br>First Free Will Baptist Church<br>11605 E US-92, Seffner, FL 33584</p>
+      <p class="v-when">🗓️ Every Saturday Evening at 6 PM</p>
+      <div class="v-contact">
+        <a href="tel:+17327626486">📞 732-762-6486</a>
+        <span class="v-dot">•</span>
+        <a href="mailto:info@ficf.info">✉️ info@ficf.info</a>
       </div>
-      <div class="v-box" id="contact">
-        <h3>📞 Contact</h3>
-        <a class="v-line" href="tel:+17327626486">📞 732-762-6486</a>
-        <a class="v-line" href="mailto:info@ficf.info">✉️ info@ficf.info</a>
-        <div class="v-btns">
-          <a class="btn teal" href="tel:+17327626486">Call</a>
-          <a class="btn out" href="https://www.facebook.com/share/1FAgquAbBT/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
-        </div>
+      <div class="v-btns">
+        <a class="btn teal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wilson+Center,+First+Free+Will+Baptist+Church,+11605+E+US-92,+Seffner,+FL+33584" target="_blank" rel="noopener">🧭 Directions</a>
+        <a class="btn teal" href="tel:+17327626486">📞 Call</a>
+        <a class="btn out" href="https://www.facebook.com/share/1FAgquAbBT/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M15.1 12.9l.4-2.8h-2.7V8.3c0-.8.4-1.5 1.6-1.5h1.2V4.4s-1.1-.2-2.2-.2c-2.2 0-3.7 1.4-3.7 3.8v2.1H7.3v2.8h2.4V20h3.1v-7.1h2.3z" fill="#fff"/></svg> Facebook</a>
       </div>
     </div>
   </div>

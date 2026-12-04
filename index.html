@@ -3,175 +3,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f6f0e3">
+<meta name="theme-color" content="#ffffff">
 <title>Tampa Bay Christian Fellowship</title>
-<meta name="description" content="Tampa Bay Christian Fellowship · Seffner, FL">
+<meta name="description" content="Tampa Bay Christian Fellowship · Growing in Christ, Proclaiming the Gospel, Living the Word · Seffner, FL">
 <meta property="og:title" content="Tampa Bay Christian Fellowship">
-<meta property="og:description" content="Wilson Center · First Free Will Baptist Church · Seffner, FL">
+<meta property="og:description" content="Growing in Christ · Proclaiming the Gospel · Living the Word · Seffner, FL">
 <meta property="og:url" content="https://www.ficf.info/">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Open+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://www.ficf.info/logo.png">
+<link rel="icon" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Open+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --night: #11474f; --gold: #d4af37; --gold2: #f3dc8c; --red: #9b1c2c; }
-  html { background: #0a3439; }
-  body { font-family: 'Open Sans', sans-serif; color: #fff; min-height: 100vh; padding: 16px 0 40px;
-    background: radial-gradient(ellipse at 50% -10%, #2b8792 0%, #13525a 50%, #0a3439 100%) fixed; }
-  .wrap { width: 100%; max-width: 680px; padding: 0 16px; margin: 0 auto 14px; }
+  :root { --teal: #0f5a64; --teal2: #1a7380; --tealD: #0b3f47; --gold: #b8901f; --gold2: #d4af37; --ink: #3a4648; --muted: #5d686a; --cream: #f6f0e3; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; background: var(--cream); }
+  body { font-family: 'Open Sans', sans-serif; color: var(--ink); background: var(--cream); }
   a { color: inherit; }
+  .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 18px; }
 
-  .logo { display: block; width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 50%; border: 2px solid rgba(212,175,55,0.7); box-shadow: 0 0 18px rgba(212,175,55,0.35), 0 6px 18px rgba(0,0,0,0.4); }
-  .hero { text-align: center; padding: 26px 18px 22px; border-radius: 16px; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 0%, rgba(243,220,140,0.22) 0%, rgba(243,220,140,0) 55%), linear-gradient(160deg, #22737e 0%, #11474f 75%);
-    border: 1.5px solid rgba(212,175,55,0.65); box-shadow: 0 0 24px rgba(212,175,55,0.2), 0 10px 30px rgba(0,0,0,0.45); }
-  .cross { width: 34px; height: 46px; margin: 0 auto 12px; display: block; filter: drop-shadow(0 0 10px rgba(243,220,140,0.6)); }
-  .h-k { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
-  .h-t { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(20px, 6vw, 32px); line-height: 1.2; margin: 6px 0;
-    background: linear-gradient(90deg, #d4af37 0%, #fff3c4 50%, #d4af37 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .h-div { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); font-size: 10px; margin: 10px 0; }
-  .h-div span { height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--gold)); }
-  .h-div span:last-child { transform: scaleX(-1); }
-  .h-s { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(10px, 3.05vw, 17px); white-space: nowrap; letter-spacing: 0.1px; color: rgba(255,255,255,0.9); }
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(184,144,31,0.25); box-shadow: 0 2px 12px rgba(60,50,20,0.06); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(184,144,31,0.7); }
+  .brand b { font-family: 'Cinzel', serif; font-weight: 900; font-size: 15px; color: var(--teal); line-height: 1.1; }
+  .brand small { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
+  .links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .links a { display: block; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink); transition: background .2s, color .2s; }
+  .links a:hover { background: rgba(15,90,100,0.07); color: var(--teal); }
+  .links a.cta { background: var(--teal); color: #fff; margin-left: 6px; }
+  .links a.cta:hover { background: var(--teal2); color: #fff; }
+  .burger { display: none; width: 42px; height: 42px; border: 0; background: none; cursor: pointer; border-radius: 8px; }
+  .burger span { display: block; width: 22px; height: 2px; margin: 5px auto; background: var(--teal); border-radius: 2px; transition: transform .25s, opacity .25s; }
+  .nav.open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.open .burger span:nth-child(2) { opacity: 0; }
+  .nav.open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @media (max-width: 760px) {
+    .burger { display: block; }
+    .links { position: absolute; top: 62px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid rgba(184,144,31,0.25); box-shadow: 0 10px 20px rgba(60,50,20,0.1); padding: 6px 12px 12px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .3s, opacity .3s; pointer-events: none; }
+    .nav.open .links { max-height: 420px; opacity: 1; pointer-events: auto; }
+    .links a { padding: 13px 10px; font-size: 15px; border-bottom: 1px solid rgba(0,0,0,0.05); border-radius: 0; }
+    .links a.cta { margin: 10px 0 0; text-align: center; border-radius: 10px; border: 0; }
+  }
 
-  .sec-label { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 6px 4px 8px; }
+  /* HERO */
+  .hero { position: relative; overflow: hidden; text-align: center; color: #fff; padding: 56px 18px 64px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(243,220,140,0.25) 0%, rgba(243,220,140,0) 55%), linear-gradient(160deg, #1d7d8a 0%, #0f5a64 55%, #0b3f47 100%); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 40px; background: var(--cream); clip-path: ellipse(60% 100% at 50% 100%); }
+  .hero .logo { width: 104px; height: 104px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--gold2), 0 10px 28px rgba(0,0,0,0.3); margin-bottom: 16px; }
+  .h-k { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #f3dc8c; }
+  .h-t { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(26px, 7vw, 46px); line-height: 1.15; margin: 10px auto 12px; max-width: 760px; }
+  .h-t em { font-style: normal; color: #f3dc8c; }
+  .h-s { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(16px, 4.4vw, 21px); color: rgba(255,255,255,0.9); }
+  .h-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; padding: 12px 22px; border-radius: 30px; font-size: 13px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; text-decoration: none; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.gold { background: linear-gradient(135deg, #e3c158, #b8901f); color: #1d1606; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+  .btn.line { border: 1.5px solid rgba(255,255,255,0.75); color: #fff; }
+  .btn.line:hover { background: rgba(255,255,255,0.12); }
+  .btn.teal { background: var(--teal); color: #fff; box-shadow: 0 4px 14px rgba(15,90,100,0.28); }
+  .btn.teal:hover { background: var(--teal2); }
+  .btn.out { border: 1.5px solid var(--teal); color: var(--teal); background: #fff; }
 
-  .feature { display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 14px 16px; border-radius: 14px; position: relative; overflow: hidden;
-    background: linear-gradient(135deg, #a07c10 0%, #f3dc8c 45%, #d4af37 70%, #a07c10 100%); border: 2px solid var(--gold2);
-    box-shadow: 0 0 18px rgba(212,175,55,0.35), 0 8px 24px rgba(0,0,0,0.4); transition: transform 0.2s; }
+  /* SECTIONS */
+  section { padding: 34px 0; }
+  .eyebrow { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .s-title { text-align: center; font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(22px, 5.6vw, 32px); color: var(--teal); margin: 6px 0 4px; }
+  .s-div { width: 70px; height: 2px; margin: 12px auto 22px; background: linear-gradient(90deg, transparent, var(--gold2), transparent); }
+
+  .mission { max-width: 760px; margin: 0 auto; text-align: center; }
+  .m-lead { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: clamp(20px, 5vw, 26px); line-height: 1.4; color: var(--ink); }
+  .m-lead b { color: var(--teal); }
+  .m-txt { margin-top: 14px; font-size: 15px; line-height: 1.75; color: var(--muted); }
+
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
+  .pillar { background: #fff; border: 1px solid rgba(184,144,31,0.3); border-radius: 14px; padding: 18px 12px; text-align: center; box-shadow: 0 6px 18px rgba(60,50,20,0.06); }
+  .pillar .ic { font-size: 26px; margin-bottom: 8px; }
+  .pillar b { display: block; font-family: 'Cinzel', serif; font-size: 13px; color: var(--teal); }
+  .pillar span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  @media (max-width: 700px) { .pillars { grid-template-columns: 1fr 1fr; } }
+
+  .band { background: #fff; border-top: 1px solid rgba(184,144,31,0.2); border-bottom: 1px solid rgba(184,144,31,0.2); }
+
+  .feature { display: flex; align-items: center; gap: 16px; text-decoration: none; padding: 18px 20px; border-radius: 16px; position: relative; overflow: hidden; max-width: 760px; margin: 0 auto;
+    background: linear-gradient(135deg, #a07c10 0%, #f3dc8c 45%, #d4af37 70%, #a07c10 100%); border: 2px solid #f3dc8c; box-shadow: 0 0 14px rgba(212,175,55,0.3), 0 10px 26px rgba(60,50,20,0.15); transition: transform .2s; }
   .feature:hover { transform: translateY(-2px); }
   .feature::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent); animation: shine 3.4s ease-in-out infinite; }
   @keyframes shine { 0% { left: -60%; } 55%, 100% { left: 130%; } }
-  .f-ico { width: 46px; height: 46px; border-radius: 50%; background: var(--night); border: 2px solid var(--gold2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 22px; }
-  .f-k { font-size: 9px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--night); opacity: 0.8; }
-  .f-t { font-family: 'Cinzel', serif; font-size: 19px; font-weight: 900; color: var(--night); }
-  .f-s { font-size: 12px; font-weight: 600; color: var(--night); opacity: 0.75; }
-  .f-go { margin-left: auto; font-size: 26px; color: var(--night); font-weight: 700; animation: nudge 1.4s ease-in-out infinite; }
+  .f-ico { width: 54px; height: 54px; border-radius: 50%; background: var(--teal); border: 2px solid #f3dc8c; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 26px; }
+  .f-k { font-size: 9.5px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--tealD); opacity: 0.85; }
+  .f-t { font-family: 'Cinzel', serif; font-size: 21px; font-weight: 900; color: var(--tealD); }
+  .f-s { font-size: 12.5px; font-weight: 600; color: var(--tealD); opacity: 0.8; }
+  .f-go { margin-left: auto; font-size: 30px; color: var(--tealD); font-weight: 700; animation: nudge 1.4s ease-in-out infinite; }
   @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 
-  .card { text-align: center; padding: 16px; border-radius: 12px; background: rgba(17,71,79,0.92); border: 1.5px solid rgba(212,175,55,0.45); box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
-  .c-k { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-  .c-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: var(--gold2); margin-bottom: 4px; }
-  .c-addr { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.85); }
-  .c-ph { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--gold2); letter-spacing: 0.5px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: #fff; border: 1px solid rgba(184,144,31,0.3); border-radius: 16px; padding: 22px 18px; text-align: center; box-shadow: 0 8px 22px rgba(60,50,20,0.07); display: flex; flex-direction: column; align-items: center; }
+  .band .card { background: #fffdf8; }
+  .card .ic { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; background: rgba(15,90,100,0.08); margin-bottom: 12px; }
+  .card h3 { font-family: 'Cinzel', serif; font-size: 16px; color: var(--teal); margin-bottom: 6px; }
+  .card p { font-size: 13.5px; line-height: 1.6; color: var(--muted); flex: 1; }
+  .card .more { margin-top: 14px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--teal); text-decoration: none; border-bottom: 2px solid var(--gold2); padding-bottom: 2px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
 
-  .c-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-  .c-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 9px 18px; border-radius: 22px; font-size: 13px; font-weight: 800; letter-spacing: 0.5px;
-    background: linear-gradient(135deg, var(--gold), #a07c10); color: #fff; box-shadow: 0 3px 12px rgba(212,175,55,0.35); }
-  .c-btn.ghost { background: rgba(212,175,55,0.12); color: var(--gold2); border: 1.5px solid rgba(212,175,55,0.5); box-shadow: none; }
-  .lc { text-align: center; border-radius: 14px; background: linear-gradient(160deg, #0f434a 0%, #1f717c 50%, #0f434a 100%); border: 1.5px solid rgba(201,162,39,0.5); box-shadow: 0 0 18px rgba(201,162,39,0.18), 0 8px 26px rgba(0,0,0,0.4); overflow: hidden; }
-  .lc-h { padding: 12px 16px 10px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px solid rgba(201,162,39,0.18); }
-  .lc-h .icon { font-size: 13px; }
-  .lc-h .label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #c9a227; }
-  .lc-body { padding: 18px 18px 6px; display: flex; flex-direction: column; align-items: center; }
-  .lc-ico { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; background: rgba(201,162,39,0.1); border: 1.5px solid rgba(201,162,39,0.55); box-shadow: 0 0 14px rgba(201,162,39,0.25); margin-bottom: 12px; }
-  .lc-name { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; background: linear-gradient(180deg, #fff3c4, #d4af37); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lc-div { width: 60px; height: 1px; margin: 0 auto 10px; background: linear-gradient(90deg, transparent, #c9a227, transparent); }
-  .lc-addr { font-size: 13.5px; color: rgba(255,255,255,0.78); line-height: 1.6; }
-  .lc-addr b { color: #fff; font-weight: 600; }
-  .lc-actions { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; padding: 14px 8px 18px; }
-  .intro-body { padding: 16px 20px 18px; }
-  .intro-lead { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.45; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-  .intro-lead b { color: #e8c45a; font-weight: 700; }
-  .intro-txt { font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.75); }
-  .chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(201,162,39,0.12); border: 1.5px solid rgba(201,162,39,0.5); border-radius: 22px; padding: 8px 12px; color: #e8c45a; font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; white-space: nowrap; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.2s; }
-  .chip.solid { background: linear-gradient(135deg, #c9a227, #a07c10); border-color: #c9a227; color: #fff; box-shadow: 0 3px 12px rgba(201,162,39,0.35); }
-  .chip:hover { background: rgba(201,162,39,0.22); transform: translateY(-1px); }
-  .chip.solid:hover { background: linear-gradient(135deg, #d8b23a, #b08a18); }
-  .verse { text-align: center; padding: 18px 22px; border-radius: 6px; position: relative;
+  .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .v-box { background: #fff; border: 1px solid rgba(184,144,31,0.3); border-radius: 16px; padding: 22px 20px; box-shadow: 0 8px 22px rgba(60,50,20,0.07); text-align: center; }
+  .v-box h3 { font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .v-name { font-family: 'Cinzel', serif; font-weight: 700; font-size: 17px; color: var(--teal); margin-bottom: 6px; }
+  .v-addr { font-size: 14px; line-height: 1.65; color: var(--muted); }
+  .v-addr b { color: var(--ink); }
+  .v-line { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--teal); text-decoration: none; padding: 8px 0; }
+  .v-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .v-btns .btn { padding: 10px 16px; font-size: 11.5px; }
+  @media (max-width: 760px) { .visit { grid-template-columns: 1fr; } }
+
+  .verse { text-align: center; padding: 20px 24px; border-radius: 6px; max-width: 760px; margin: 0 auto;
     background: radial-gradient(ellipse at 50% 40%, #fbf3dc 0%, #f1e3bd 70%, #e3cf9c 100%);
-    border: 2px solid #8a6a12; box-shadow: inset 0 0 0 5px #f6ead0, inset 0 0 0 6.5px #b8901f, inset 0 0 0 9px #f6ead0, inset 0 0 0 10px rgba(155,28,44,0.6), 0 8px 26px rgba(0,0,0,0.45); }
+    border: 2px solid #8a6a12; box-shadow: inset 0 0 0 5px #f6ead0, inset 0 0 0 6.5px #b8901f, inset 0 0 0 9px #f6ead0, inset 0 0 0 10px rgba(155,28,44,0.6), 0 8px 22px rgba(60,50,20,0.15); }
   .v-ref { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #9b1c2c; margin-bottom: 6px; }
-  .v-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(15px, 4.2vw, 19px); line-height: 1.4; color: #3b2a12; }
+  .v-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(16px, 4.3vw, 20px); line-height: 1.4; color: #3b2a12; }
 
-  .foot { text-align: center; margin-top: 18px; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
-
-  /* ===== LIGHT THEME: cream + teal + gold ===== */
-  :root { --teal: #0f5a64; --teal2: #1a7380; --ink: #3a4648; }
-  html { background: #f6f0e3; }
-  body { color: var(--ink); background: radial-gradient(ellipse at 50% -10%, #fffaf0 0%, #f6f0e3 55%, #ece3cf 100%) fixed; }
-  .hero, .lc { background: #fffdf8; border: 1.5px solid rgba(184,144,31,0.45); box-shadow: 0 2px 4px rgba(60,50,20,0.05), 0 10px 28px rgba(60,50,20,0.10); }
-  .hero { background: radial-gradient(ellipse at 50% 0%, rgba(26,115,128,0.10) 0%, rgba(26,115,128,0) 60%), #fffdf8; }
-  .logo { border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(184,144,31,0.7), 0 8px 20px rgba(15,90,100,0.25); }
-  .h-k, .sec-label, .lc-h .label { color: #a8841c; }
-  .h-t { background: linear-gradient(90deg, #0f5a64 0%, #1d8794 50%, #0f5a64 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .h-div { color: #b8901f; }
-  .h-s { color: var(--teal); }
-  .lc-h { border-bottom: 1px solid rgba(184,144,31,0.22); background: rgba(15,90,100,0.04); }
-  .lc-name { background: none; color: var(--teal); }
-  .lc-addr { color: #5a6567; }
-  .lc-addr b { color: var(--ink); }
-  .intro-lead { color: var(--ink); }
-  .intro-lead b { color: var(--teal); }
-  .intro-txt { color: #5a6567; }
-  .chip { background: #fff; border: 1.5px solid rgba(15,90,100,0.45); color: var(--teal); }
-  .chip:hover { background: rgba(15,90,100,0.07); }
-  .chip.solid { background: linear-gradient(135deg, #1a7380, #0f5a64); border-color: #0f5a64; color: #fff; box-shadow: 0 3px 12px rgba(15,90,100,0.3); }
-  .chip.solid:hover { background: linear-gradient(135deg, #1f8592, #116570); }
-  .feature { box-shadow: 0 0 14px rgba(212,175,55,0.3), 0 8px 22px rgba(60,50,20,0.15); }
-  .f-ico { background: var(--teal); }
-  .f-k, .f-t, .f-s, .f-go { color: #0d3f46; }
-  .verse { box-shadow: inset 0 0 0 5px #f6ead0, inset 0 0 0 6.5px #b8901f, inset 0 0 0 9px #f6ead0, inset 0 0 0 10px rgba(155,28,44,0.6), 0 8px 22px rgba(60,50,20,0.15); }
-  .foot { color: rgba(58,70,72,0.55); }
+  footer { background: var(--tealD); color: rgba(255,255,255,0.8); text-align: center; padding: 30px 18px 34px; margin-top: 10px; }
+  .f-brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-weight: 700; color: #fff; font-size: 15px; }
+  .f-brand img { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--gold2); }
+  .f-motto { margin-top: 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 15px; color: #f3dc8c; }
+  .f-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0; font-size: 13px; font-weight: 600; }
+  .f-links a { text-decoration: none; color: rgba(255,255,255,0.85); }
+  .f-links a:hover { color: #f3dc8c; }
+  .social { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); }
+  .copy { margin-top: 14px; font-size: 11.5px; color: rgba(255,255,255,0.55); letter-spacing: 0.5px; }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="hero">
-    <img class="logo" src="/logo.png" alt="Tampa Bay Christian Fellowship logo" width="112" height="112">
-    <p class="h-k">Welcome to</p>
-    <h1 class="h-t">Tampa Bay Christian Fellowship</h1>
-    <div class="h-div" aria-hidden="true"><span></span>✦<span></span></div>
-    <p class="h-s">Growing in Christ · Proclaiming the Gospel · Living the Word</p>
-  </header>
-</div>
-
-<div class="wrap">
-  <section class="lc intro" aria-label="Our mission">
-    <div class="lc-h"><span class="icon"><svg width="11" height="14" viewBox="0 0 16 22" aria-hidden="true"><rect x="6" y="0" width="4" height="22" rx="1" fill="#d4af37"/><rect x="0" y="5" width="16" height="4" rx="1" fill="#d4af37"/></svg></span><span class="label">Our Mission</span></div>
-    <div class="intro-body">
-      <p class="intro-lead">Our mission is to glorify God by <b>knowing Him</b>, <b>doing His will</b>, <b>serving others</b>, and <b>studying His Word</b>.</p>
-      <div class="lc-div"></div>
-      <p class="intro-txt">We do this through weekly Bible studies, proclaiming the gospel through the Holy Spirit, and equipping believers for the edification of the church.</p>
-    </div>
-  </section>
-</div>
-
-<div class="wrap">
-  <p class="sec-label">Featured</p>
-  <a class="feature" href="/carols">
-    <div class="f-ico">🎄</div>
-    <div>
-      <p class="f-k">✦ Sing Along</p>
-      <p class="f-t">Christmas Carols</p>
-      <p class="f-s">English &amp; Telugu carol lyrics</p>
-    </div>
-    <span class="f-go" aria-hidden="true">&rsaquo;</span>
-  </a>
-</div>
-
-<div class="wrap">
-  <section class="lc" aria-label="Location">
-    <div class="lc-h"><span class="icon">📍</span><span class="label">Location</span></div>
-    <div class="lc-body">
-      <p class="lc-name">Tampa Bay Christian Fellowship</p>
-      <div class="lc-div"></div>
-      <p class="lc-addr"><b>Wilson Center</b><br>First Free Will Baptist Church<br>11605 E US-92, Seffner, FL 33584</p>
-    </div>
-    <div class="lc-actions">
-      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wilson+Center,+First+Free+Will+Baptist+Church,+11605+E+US-92,+Seffner,+FL+33584" target="_blank" rel="noopener">🧭 Directions</a>
-      <a class="chip solid" href="tel:+17327626486">📞 Call</a>
-      <a class="chip" href="https://www.facebook.com/share/1FAgquAbBT/?mibextid=wwXIfr" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M15.1 12.9l.4-2.8h-2.7V8.3c0-.8.4-1.5 1.6-1.5h1.2V4.4s-1.1-.2-2.2-.2c-2.2 0-3.7 1.4-3.7 3.8v2.1H7.3v2.8h2.4V20h3.1v-7.1h2.3z" fill="#fff"/></svg> Facebook</a>
-    </div>
-  </section>
-</div>
-
-<div class="wrap">
-  <div class="verse">
-    <p class="v-ref">PSALM 119:105</p>
-    <p class="v-text">“Your word is a lamp to my feet and a light to my path.”</p>
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Tampa Bay Christian Fellowship home">
+      <img src="/logo.png" alt="" width="42" height="42">
+      <span><b>TBCF</b><small>Tampa Bay Christian Fellowship</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#connect">Connect</a></li>
+      <li><a href="/carols">Christmas Carols</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="cta" href="#visit">Plan Your Visit</a></li>
+    </ul>
   </div>
-</div>
+</nav>
 
-<p class="foot">© Tampa Bay Christian Fellowship</p>
+<header class="hero">
+  <img class="logo" src="/logo.png" alt="Tampa Bay Christian Fellowship logo" width="104" height="104">
+  <p class="h-k">Welcome to Tampa Bay Christian Fellowship</p>
+  <h1 class="h-t">Growing in Christ.<br><em>Proclaiming the Gospel.</em><br>Living the Word.</h1>
+  <p class="h-s">A family of believers in Seffner, Florida</p>
+  <div class="h-btns">
+    <a class="btn gold" href="#visit">📍 Plan Your Visit</a>
+    <a class="btn line" href="/carols">🎄 Christmas Carols</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">About Us</p>
+    <h2 class="s-title">Our Mission</h2>
+    <div class="s-div"></div>
+    <div class="mission">
+      <p class="m-lead">Our mission is to glorify God by <b>knowing Him</b>, <b>doing His will</b>, <b>serving others</b>, and <b>studying His Word</b>.</p>
+      <p class="m-txt">We do this through weekly Bible studies, proclaiming the gospel through the Holy Spirit, and equipping believers for the edification of the church.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="ic">🙏</div><b>Know Him</b><span>Growing in relationship with God</span></div>
+      <div class="pillar"><div class="ic"><svg width="18" height="26" viewBox="0 0 16 22" aria-hidden="true"><rect x="6" y="0" width="4" height="22" rx="1" fill="#b8901f"/><rect x="0" y="5" width="16" height="4" rx="1" fill="#b8901f"/></svg></div><b>Do His Will</b><span>Living in obedience to Christ</span></div>
+      <div class="pillar"><div class="ic">🤝</div><b>Serve Others</b><span>Loving our neighbors in action</span></div>
+      <div class="pillar"><div class="ic">📖</div><b>Study the Word</b><span>Rooted in the Scriptures</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Featured</p>
+    <h2 class="s-title">This Christmas</h2>
+    <div class="s-div"></div>
+    <a class="feature" href="/carols">
+      <div class="f-ico">🎄</div>
+      <div>
+        <p class="f-k">✦ Sing Along</p>
+        <p class="f-t">Christmas Carols</p>
+        <p class="f-s">English &amp; Telugu carol lyrics</p>
+      </div>
+      <span class="f-go" aria-hidden="true">&rsaquo;</span>
+    </a>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap">
+    <p class="eyebrow">Get Involved</p>
+    <h2 class="s-title">Connect With Us</h2>
+    <div class="s-div"></div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic">📖</div>
+        <h3>Weekly Bible Study</h3>
+        <p>Study God’s Word together and grow in faith with our church family each week.</p>
+        <a class="more" href="tel:+17327626486">Call for details</a>
+      </div>
+      <div class="card">
+        <div class="ic">🕊️</div>
+        <h3>Need Prayer?</h3>
+        <p>We would be honored to pray with you. Reach out and let us know how we can pray.</p>
+        <a class="more" href="tel:+17327626486">Call us</a>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M15.1 12.9l.4-2.8h-2.7V8.3c0-.8.4-1.5 1.6-1.5h1.2V4.4s-1.1-.2-2.2-.2c-2.2 0-3.7 1.4-3.7 3.8v2.1H7.3v2.8h2.4V20h3.1v-7.1h2.3z" fill="#fff"/></svg></div>
+        <h3>Stay Connected</h3>
+        <p>Follow us on Facebook for news, events, photos and updates from our fellowship.</p>
+        <a class="more" href="https://www.facebook.com/share/1FAgquAbBT/?mibextid=wwXIfr" target="_blank" rel="noopener">Follow on Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap">
+    <p class="eyebrow">Plan Your Visit</p>
+    <h2 class="s-title">Find Us</h2>
+    <div class="s-div"></div>
+    <div class="visit">
+      <div class="v-box">
+        <h3>📍 Location</h3>
+        <p class="v-name">Tampa Bay Christian Fellowship</p>
+        <p class="v-addr"><b>Wilson Center</b><br>First Free Will Baptist Church<br>11605 E US-92, Seffner, FL 33584</p>
+        <div class="v-btns">
+          <a class="btn teal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wilson+Center,+First+Free+Will+Baptist+Church,+11605+E+US-92,+Seffner,+FL+33584" target="_blank" rel="noopener">🧭 Directions</a>
+        </div>
+      </div>
+      <div class="v-box" id="contact">
+        <h3>📞 Contact</h3>
+        <a class="v-line" href="tel:+17327626486">📞 732-762-6486</a>
+        <a class="v-line" href="mailto:info@ficf.info">✉️ info@ficf.info</a>
+        <div class="v-btns">
+          <a class="btn teal" href="tel:+17327626486">Call</a>
+          <a class="btn out" href="https://www.facebook.com/share/1FAgquAbBT/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="verse">
+      <p class="v-ref">PSALM 119:105</p>
+      <p class="v-text">“Your word is a lamp to my feet and a light to my path.”</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand"><img src="/logo.png" alt="" width="38" height="38"> Tampa Bay Christian Fellowship</div>
+  <p class="f-motto">Growing in Christ · Proclaiming the Gospel · Living the Word</p>
+  <div class="f-links">
+    <a href="#about">About</a><a href="#connect">Connect</a><a href="/carols">Christmas Carols</a><a href="#visit">Visit</a><a href="#contact">Contact</a>
+  </div>
+  <a class="social" href="https://www.facebook.com/share/1FAgquAbBT/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.1 12.9l.4-2.8h-2.7V8.3c0-.8.4-1.5 1.6-1.5h1.2V4.4s-1.1-.2-2.2-.2c-2.2 0-3.7 1.4-3.7 3.8v2.1H7.3v2.8h2.4V20h3.1v-7.1h2.3z" fill="#fff"/></svg></a>
+  <p class="copy">© <span id="yr"></span> Tampa Bay Christian Fellowship · Seffner, FL</p>
+</footer>
+
+<script>
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', function () { var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  document.querySelectorAll('.links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }); });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>

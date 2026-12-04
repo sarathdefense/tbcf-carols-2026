@@ -122,6 +122,10 @@
   .footer { text-align: center; padding: 14px 12px 0; position: relative; z-index: 2; }
   .footer p { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 17px; line-height: 1.45; color: var(--gold2); max-width: 520px; margin: 0 auto; }
   .footer p.one { white-space: nowrap; max-width: none; font-size: min(17px, 4.15vw); }
+  .crumbs { position: relative; z-index: 5; max-width: 680px; margin: 0 auto 10px; padding: 0 16px; display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+  .crumbs a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(212,175,55,0.4); }
+  .crumbs span { color: rgba(255,255,255,0.4); }
+  .crumbs b { color: rgba(255,255,255,0.8); font-weight: 700; }
   .home-link { display: inline-block; margin-top: 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); text-decoration: none; border: 1px solid rgba(212,175,55,0.45); border-radius: 16px; padding: 6px 14px; }
   .footer span { display: block; margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
 
@@ -162,6 +166,8 @@
 <path fill="#050915" d="M188 76 L200 66 L212 76 V82 H188Z"/><circle cx="200" cy="76" r="2.2" fill="#ffe9a8" opacity=".9"/>
 </svg></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">🏠 Home</a><span>›</span><b>Christmas Carols</b></nav>
 
 <div class="wrap">
   <header class="hero">

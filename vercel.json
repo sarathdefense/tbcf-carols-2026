@@ -1,3 +1,15 @@
 {
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/tbcf",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/TBCF",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

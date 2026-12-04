@@ -73,7 +73,9 @@
   .votd::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--gold2), var(--teal)); }
   .votd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
   .votd-k { font-size: 9px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
-  .votd-date { font-size: 10px; font-weight: 600; color: #9aa3a5; }
+  .votd-date { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 20px; background: linear-gradient(135deg, var(--teal2), var(--teal)); color: #fff; font-size: 9.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; box-shadow: 0 2px 8px rgba(15,90,100,0.25); }
+  .votd-date::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #f3dc8c; box-shadow: 0 0 6px #f3dc8c; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
   .votd-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(15.5px, 4vw, 18px); line-height: 1.4; color: var(--ink); }
   .votd-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; }
   .votd-ref { font-size: 11.5px; font-weight: 700; color: var(--teal); letter-spacing: 0.3px; }
@@ -353,7 +355,7 @@
     var v = VERSES[day % VERSES.length];
     document.getElementById('votdText').textContent = '“' + v[0] + '”';
     document.getElementById('votdRef').innerHTML = v[1] + ' <small>NKJV</small>';
-    document.getElementById('votdDate').textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    document.getElementById('votdDate').textContent = now.toLocaleDateString('en-US', { weekday: 'short' }) + ' · ' + now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     document.getElementById('votdShare').addEventListener('click', function () {
       var msg = '“' + v[0] + '” — ' + v[1] + ' (NKJV)\n\nVerse of the Day · Tampa Bay Christian Fellowship\n' + location.href.split('#')[0];
       if (navigator.share) { navigator.share({ text: msg }).catch(function () {}); }

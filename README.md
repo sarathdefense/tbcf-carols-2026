@@ -1,3 +1,3 @@
 # Christmas Carols · Tampa Bay Christian Fellowship
 
-Static carol book site (English & Telugu lyrics). Deployed on Vercel at https://tbcf-carols-2026.vercel.app
+Static carol book site (English & Telugu lyrics). Live at https://www.ficf.info (Vercel)

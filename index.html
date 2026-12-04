@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#11474f">
+<meta name="theme-color" content="#f6f0e3">
 <title>Tampa Bay Christian Fellowship</title>
 <meta name="description" content="Tampa Bay Christian Fellowship · Seffner, FL">
 <meta property="og:title" content="Tampa Bay Christian Fellowship">
@@ -83,6 +83,34 @@
   .v-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(15px, 4.2vw, 19px); line-height: 1.4; color: #3b2a12; }
 
   .foot { text-align: center; margin-top: 18px; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+
+  /* ===== LIGHT THEME: cream + teal + gold ===== */
+  :root { --teal: #0f5a64; --teal2: #1a7380; --ink: #3a4648; }
+  html { background: #f6f0e3; }
+  body { color: var(--ink); background: radial-gradient(ellipse at 50% -10%, #fffaf0 0%, #f6f0e3 55%, #ece3cf 100%) fixed; }
+  .hero, .lc { background: #fffdf8; border: 1.5px solid rgba(184,144,31,0.45); box-shadow: 0 2px 4px rgba(60,50,20,0.05), 0 10px 28px rgba(60,50,20,0.10); }
+  .hero { background: radial-gradient(ellipse at 50% 0%, rgba(26,115,128,0.10) 0%, rgba(26,115,128,0) 60%), #fffdf8; }
+  .logo { border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(184,144,31,0.7), 0 8px 20px rgba(15,90,100,0.25); }
+  .h-k, .sec-label, .lc-h .label { color: #a8841c; }
+  .h-t { background: linear-gradient(90deg, #0f5a64 0%, #1d8794 50%, #0f5a64 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .h-div { color: #b8901f; }
+  .h-s { color: var(--teal); }
+  .lc-h { border-bottom: 1px solid rgba(184,144,31,0.22); background: rgba(15,90,100,0.04); }
+  .lc-name { background: none; color: var(--teal); }
+  .lc-addr { color: #5a6567; }
+  .lc-addr b { color: var(--ink); }
+  .intro-lead { color: var(--ink); }
+  .intro-lead b { color: var(--teal); }
+  .intro-txt { color: #5a6567; }
+  .chip { background: #fff; border: 1.5px solid rgba(15,90,100,0.45); color: var(--teal); }
+  .chip:hover { background: rgba(15,90,100,0.07); }
+  .chip.solid { background: linear-gradient(135deg, #1a7380, #0f5a64); border-color: #0f5a64; color: #fff; box-shadow: 0 3px 12px rgba(15,90,100,0.3); }
+  .chip.solid:hover { background: linear-gradient(135deg, #1f8592, #116570); }
+  .feature { box-shadow: 0 0 14px rgba(212,175,55,0.3), 0 8px 22px rgba(60,50,20,0.15); }
+  .f-ico { background: var(--teal); }
+  .f-k, .f-t, .f-s, .f-go { color: #0d3f46; }
+  .verse { box-shadow: inset 0 0 0 5px #f6ead0, inset 0 0 0 6.5px #b8901f, inset 0 0 0 9px #f6ead0, inset 0 0 0 10px rgba(155,28,44,0.6), 0 8px 22px rgba(60,50,20,0.15); }
+  .foot { color: rgba(58,70,72,0.55); }
 </style>
 </head>
 <body>
